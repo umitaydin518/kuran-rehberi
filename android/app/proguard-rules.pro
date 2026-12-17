@@ -1,0 +1,2 @@
+-keepclassmembers class com.kuranrehberi.app.MainActivity { *; }
+-dontwarn android.webkit.**

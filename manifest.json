@@ -1,0 +1,10 @@
+{
+  "name": "Kur'an Rehberi — Meal, İniş Sırası ve Günlük Öğrenme",
+  "short_name": "Kur'an Rehberi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#0F4C3A",
+  "lang": "tr",
+  "description": "Tamamen çevrimdışı Kur'an-ı Kerim meali, iniş sırası (Nüzul), Esbab-ı Nüzul hikayeleri ve günlük öğrenme rehberi."
+}

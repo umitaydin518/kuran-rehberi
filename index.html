@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F4C3A" />
+  <meta name="description"
+    content="Tüm ayetler, Türkçe meal, iniş sırası (Nüzul), Esbab-ı Nüzul hikayeleri ve günlük öğrenme rehberi — tamamen çevrimdışı." />
+  <title>Kur'an Rehberi — Meal, İniş Sırası ve Günlük Öğrenme</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Üst Başlık -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="btnHome" type="button" aria-label="Ana sayfaya dön">
+          <span class="brand-emblem" aria-hidden="true">۞</span>
+          <span class="brand-text">
+            <strong>Kur'an Rehberi</strong>
+            <small>Meal • İniş Sırası • Hikayeler</small>
+          </span>
+        </button>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnTheme" type="button" title="Gece / Gündüz Modu"
+            aria-label="Gece / Gündüz Modu">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Masaüstü Üst Sekmeler (Ana Sayfa + 5 Ana Bölüm) -->
+      <nav class="desktop-nav" aria-label="Ana menü">
+        <button class="nav-tab active" data-tab="anasayfa" type="button">Ana Sayfa</button>
+        <button class="nav-tab" data-tab="mushaf" type="button">Mushaf (Kur'an)</button>
+        <button class="nav-tab" data-tab="meal" type="button">Sadece Meal</button>
+        <button class="nav-tab" data-tab="inis" type="button">İniş Sırası</button>
+        <button class="nav-tab" data-tab="hikayeler" type="button">İniş Hikayeleri</button>
+        <button class="nav-tab" data-tab="siyer" type="button">Siyer Atlası</button>
+      </nav>
+
+      <!-- Her Sayfada Aşağı Kaydırdıkça Üstte Sabit Kalan Yer İşareti & Seslendir Çubuğu -->
+      <div class="global-ribbon-bar hidden" id="globalRibbonBar">
+        <button class="ribbon-drag-pill" id="globalRibbonHandle" type="button" title="Tutup istediğin satıra sürükle veya tıkla">
+          🔖 <span class="ribbon-pill-txt">Yer İşareti</span>
+        </button>
+        <button class="btn-audio-toggle" id="btnGlobalAudioToggle" type="button" title="Kelime/Ayet seslendirmeyi aç veya kapat">
+          🔇 Seslendir
+        </button>
+        <span class="global-pos-pill hidden" id="globalPosPill" title="Bulunduğun sure ve sayfa"></span>
+        <div class="meal-mini-inline hidden" id="mealAudioMiniBar">
+          <span class="mam-time" id="mamTime">0:00</span>
+          <button class="mam-btn" data-mam="back" type="button" title="10 saniye geri">⏪</button>
+          <button class="mam-btn mam-play" data-mam="pp" id="btnMamPlayPause" type="button" title="Duraklat / Devam">⏸</button>
+          <button class="mam-btn" data-mam="fwd" type="button" title="10 saniye ileri">⏩</button>
+          <button class="mam-btn" data-mam="close" type="button" title="Durdur">✕</button>
+        </div>
+        <button class="btn-go-saved" id="btnGlobalGoRibbon" type="button">📌 Kaldığım Yere Git</button>
+      </div>
+    </header>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="main-content" id="mainContent">
+      <!-- 0. ANA SAYFA (GÜNLÜK MANEVİ KARŞILAMA EKRANI) -->
+      <section class="view active" id="view-anasayfa">
+        <div class="home-stack" id="homeStack">
+          <!-- 1. Selamlama & Hicrî / Miladi Tarih -->
+          <div class="home-hero-card">
+            <div class="home-hero-top">
+              <div>
+                <div class="home-greeting" id="homeGreeting">Hayırlı Günler</div>
+                <div class="home-sub-greeting">Kur'an, Hadis ve Siyer ile güne huzurlu bir başlangıç</div>
+              </div>
+              <span class="home-emblem" aria-hidden="true">۞</span>
+            </div>
+            <div class="home-dates-row">
+              <span class="home-date-pill" id="homeMiladiDate">📅 —</span>
+              <span class="home-date-pill home-date-hijri" id="homeHicriDate">🌙 —</span>
+            </div>
+          </div>
+
+          <!-- 2. Kaldığın Yerden Devam Et -->
+          <div class="home-resume-card" id="homeResumeCard"></div>
+
+          <!-- 3. Günün Ayeti -->
+          <article class="home-card home-ayah-card" id="homeAyahCard"></article>
+
+          <!-- 4. Günün Sahîh Hadisi -->
+          <article class="home-card home-hadith-card" id="homeHadithCard"></article>
+
+          <!-- 5. Günün Esmâü'l-Hüsnâ'sı & Kur'an Duası -->
+          <div class="home-two-col">
+            <article class="home-card home-esma-card" id="homeEsmaCard"></article>
+            <article class="home-card home-dua-card" id="homeDuaCard"></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. MUSHAF (SADECE ARAPÇA KUR'AN — 604 SAYFA) -->
+      <section class="view" id="view-mushaf">
+        <!-- Kompakt Üst Şerit (Telefonda Ekranı Kaplamaz, Tek Tıkla Ayarları Açar) -->
+        <div class="mushaf-compact-bar">
+          <button class="mushaf-toggle-btn" id="btnMushafMenuToggle" type="button" aria-label="Mushaf Araçlarını Aç/Kapat">
+            <span id="mushafMenuArrow">▾</span>
+            <span class="mushaf-compact-info">
+              <strong id="mushafMetaPage">Kur'an-ı Kerim • 1 / 604</strong>
+              <small id="mushafMetaSurah">Fâtiha Suresi • 1. Cüz</small>
+            </span>
+          </button>
+          <div class="mushaf-compact-actions">
+            <button class="icon-btn-sm" id="btnMushafFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
+            <button class="icon-btn-sm" id="btnMushafFihristQuick" type="button" title="Sure Fihristi">📑</button>
+          </div>
+        </div>
+
+        <div class="mushaf-toolbar hidden" id="mushafToolbar">
+          <div class="mushaf-bar-row">
+            <button class="btn btn-primary" id="btnMushafBookmark" type="button">🔖 Kaldığım Yeri Kaydet</button>
+            <button class="btn btn-outline" id="btnMushafGoBookmark" type="button">Kaldığım Sayfaya Git</button>
+            <button class="btn btn-soft" id="btnMushafFihrist" type="button">📑 Sure Fihristi</button>
+          </div>
+
+          <div class="mushaf-bar-row">
+            <div class="mushaf-jump-group">
+              <label for="mushafPageInput">Sayfa:</label>
+              <input type="number" id="mushafPageInput" min="1" max="604" value="1" class="mini-input" />
+              <button class="btn btn-ghost" id="btnMushafGoPage" type="button">Git</button>
+            </div>
+            <div class="mushaf-jump-group">
+              <label for="mushafJuzSelect">Cüz:</label>
+              <select id="mushafJuzSelect" class="mini-select"></select>
+            </div>
+            <div class="mushaf-jump-group">
+              <button class="icon-btn-sm hidden" id="btnAudioStop" type="button" title="Tilaveti durdur">⏹ Durdur</button>
+            </div>
+          </div>
+
+          <div class="fihrist-drawer hidden" id="mushafFihristDrawer">
+            <input type="search" id="fihristSearchInput" class="search-input" placeholder="Fihristte sure ara (ör. Yasin, Bakara, 36, Mülk)..." />
+            <div class="fihrist-grid" id="mushafFihristGrid"></div>
+          </div>
+          <div class="mushaf-bookmark-strip" id="mushafBookmarkStrip"></div>
+        </div>
+
+        <div class="mushaf-page-frame">
+          <div class="mushaf-page-meta hidden">
+            <span id="mushafMetaJuz">1. Cüz</span>
+          </div>
+          <div class="mushaf-audio-tip" id="mushafAudioTip">👆 Tek tık: Kelime • Basılı tut: Ayeti oku • Tekrar bas: Durdur</div>
+          <div class="mushaf-page-body" id="mushafPageBody"></div>
+          <div class="mushaf-page-footer">
+            <button class="btn btn-outline" id="btnMushafPrev" type="button">← Önceki</button>
+            <span class="mushaf-page-num-pill" id="mushafFooterPage">1 / 604</span>
+            <button class="btn btn-primary" id="btnMushafNext" type="button">Sonraki →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.8 SADECE MEAL (E-BOOK TARZI TÜRKÇE KUR'AN OKUMA) -->
+      <section class="view" id="view-meal">
+        <div class="mushaf-compact-bar">
+          <button class="mushaf-toggle-btn" id="btnMealMenuToggle" type="button" aria-label="Meal Ayarlarını Aç/Kapat">
+            <span id="mealMenuArrow">▾</span>
+            <span class="mushaf-compact-info">
+              <strong id="mealCompactTitle">Kur'an Meali — 1. Fâtiha Suresi</strong>
+              <small id="mealCompactSub">Elmalılı Hamdi Yazır Meali • 7 Ayet • 1 / 114</small>
+            </span>
+          </button>
+          <div class="mushaf-compact-actions">
+            <button class="icon-btn-sm" id="btnMealFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
+            <button class="icon-btn-sm" id="btnMealNightQuick" type="button" title="Gece / Gündüz Modu">🌙</button>
+            <button class="icon-btn-sm" id="btnMealFihristQuick" type="button" title="Sure Seç">📑</button>
+          </div>
+        </div>
+
+        <div class="mushaf-toolbar hidden" id="mealToolbar">
+          <div class="mushaf-bar-row">
+            <button class="btn btn-primary" id="btnMealBookmark" type="button">🔖 Kaldığım Sureyi Kaydet</button>
+            <button class="btn btn-outline" id="btnMealGoBookmark" type="button">Kaldığım Yere Git</button>
+            <div class="mushaf-jump-group">
+              <label for="mealSurahSelect">Sure:</label>
+              <select id="mealSurahSelect" class="mini-select"></select>
+            </div>
+            <div class="font-controls" title="Yazıyı Büyüt / Küçült">
+              <button class="icon-btn-sm" id="btnMealFontDown" type="button" title="Yazıyı küçült">🔍-</button>
+              <span class="zoom-badge" id="mealZoomLabel">100%</span>
+              <button class="icon-btn-sm" id="btnMealFontUp" type="button" title="Yazıyı büyüt">🔍+</button>
+            </div>
+          </div>
+          <div class="mushaf-bookmark-strip" id="mealBookmarkStrip"></div>
+        </div>
+
+        <div class="meal-order-bar" id="mealOrderBar">
+          <button class="chip active" data-meal-order="mushaf" type="button">📖 Mushaf Sıralı</button>
+          <button class="chip" data-meal-order="nuzul" type="button">⏳ İniş Sıralı</button>
+          <select id="mealSourceSelect" class="meal-source-select" aria-label="Meal kaynağı seç">
+            <option value="elmalili">Elmalılı Hamdi Yazır</option>
+            <option value="vakfi">Diyanet Vakfı (TDV)</option>
+            <option value="yildirim">Suat Yıldırım (Sesli Birebir)</option>
+          </select>
+        </div>
+
+        <div class="meal-book-frame" id="mealBookFrame">
+          <div class="meal-book-header" id="mealBookHeader"></div>
+          <div class="meal-book-body" id="mealBookBody"></div>
+          <div class="mushaf-page-footer">
+            <button class="btn btn-outline" id="btnMealPrev" type="button">← Önceki Sure</button>
+            <span class="mushaf-page-num-pill" id="mealFooterCounter">1 / 114</span>
+            <button class="btn btn-primary" id="btnMealNext" type="button">Sonraki Sure →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. İNİŞ SIRASI (NÜZUL SIRASI — 1, 2, 3, 4...) -->
+      <section class="view" id="view-inis">
+        <div class="section-header">
+          <div>
+            <h2>İniş Sırası (1, 2, 3, 4... Vahiy Akışı)</h2>
+            <p>En baştan hangi ayet veya ayet grubunun kaçıncı sırada indiği, hangi sureye hangi ayet numarasıyla eklendiği ve nerede indiği.</p>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="nuzulFilterInput" class="search-input"
+              placeholder="Ara (ör. Hira, 1, Alak, Kıble, Arafat, Medine)..." />
+            <div class="chip-group" id="nuzulPeriodChips">
+              <button class="chip active" data-period="all" type="button">Tümü</button>
+              <button class="chip" data-period="Mekki" type="button">Mekke Dönemi</button>
+              <button class="chip" data-period="Medeni" type="button">Medine Dönemi</button>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-list" id="nuzulTimeline"></div>
+      </section>
+
+      <!-- 4. HİKAYELER (TARİHSEL İNİŞ SIRASINA GÖRE ESBAB-I NÜZUL) -->
+      <section class="view" id="view-hikayeler">
+        <div class="section-header">
+          <div>
+            <h2>Tarihsel İniş Sırasıyla Ayet Hikayeleri (610 – 632)</h2>
+            <p>İlk vahiy Alak 1–5 (610 Hira) ile başlayıp Veda Haccı'na (632) uzanan kronolojik, kaynaklı ve resimli vahiy yolculuğu.</p>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="storyFilterInput" class="search-input" placeholder="Tarih, mekan, olay veya sure ara (ör. 610, Hira, Uhud, Ömer, Kıble)..." />
+            <div class="chip-group" id="storyEraChips">
+              <button class="chip active" data-era="all" type="button">Tümü</button>
+              <button class="chip" data-era="mekke" type="button">Mekke Dönemi</button>
+              <button class="chip" data-era="medine" type="button">Medine Dönemi</button>
+            </div>
+          </div>
+        </div>
+        <div class="story-grid" id="storyGrid"></div>
+      </section>
+
+      <!-- 5. SİYER ATLASI (HARİTALI SİYER + YIL YIL KRONOLOJİ) -->
+      <section class="view" id="view-siyer">
+        <div class="section-header">
+          <div>
+            <h2>Siyer Atlası — Haritalı &amp; Resimli Hz. Peygamber (s.a.v.) Tarihi (450 – 632)</h2>
+            <p>Klasik siyer kaynakları (İbn Hişâm, İbn Sa'd, Buhârî, Müslim, TDV İslâm Ansiklopedisi) ile haritalı kronolojik siyer.</p>
+          </div>
+          <div class="subtab-row" id="siyerSubtabs">
+            <button class="chip active" data-ssub="harita" type="button">📖 Siyer Bölümleri (450–632)</button>
+            <button class="chip" data-ssub="kronoloji" type="button">📅 Yıl Yıl Kronoloji Tablosu</button>
+          </div>
+        </div>
+
+        <!-- Pop-Up Siyer Haritası (Bölümlerde "Haritada Gör" veya "Haritayı Aç" deyince açılır) -->
+        <div class="siyer-map-modal hidden" id="siyerMapModal" role="dialog" aria-modal="true" aria-label="Siyer Haritası">
+        <div class="siyer-map-card siyer-map-modal-sheet" id="siyerMapCard">
+          <div class="siyer-map-head">
+            <div>
+              <strong>🗺 İnteraktif Siyer Haritası (Hicaz, Şam &amp; Habeşistan)</strong>
+              <span class="siyer-map-status" id="siyerMapStatus">Haritayı yakınlaştırıp sürükleyebilir, mekanlara veya olaylara tıklayabilirsin.</span>
+            </div>
+            <div class="map-zoom-controls">
+              <button class="icon-btn-sm" id="btnMapZoomOut" type="button" title="Haritayı uzaklaştır">🔍-</button>
+              <span class="zoom-badge" id="mapZoomLabel">100%</span>
+              <button class="icon-btn-sm" id="btnMapZoomIn" type="button" title="Haritayı yakınlaştır">🔍+</button>
+              <button class="icon-btn-sm" id="btnResetSiyerMap" type="button" title="Haritayı sıfırla">⟲</button>
+              <button class="icon-btn-sm map-close-btn" id="btnCloseSiyerMap" type="button" title="Haritayı kapat" aria-label="Haritayı kapat">✕</button>
+            </div>
+          </div>
+          <div class="siyer-svg-wrap" id="siyerSvgWrap">
+            <svg id="siyerMapSvg" viewBox="0 0 800 560" class="siyer-svg" role="img" aria-label="Hicaz ve Arabistan Siyer Haritası">
+              <defs>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1D8A99" />
+                  <stop offset="50%" stop-color="#146C80" />
+                  <stop offset="100%" stop-color="#0C4A5E" />
+                </linearGradient>
+                <linearGradient id="arabiaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F6E5BC" />
+                  <stop offset="55%" stop-color="#E8C688" />
+                  <stop offset="100%" stop-color="#D7A766" />
+                </linearGradient>
+                <linearGradient id="africaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#EED9AA" />
+                  <stop offset="65%" stop-color="#D8BA7C" />
+                  <stop offset="100%" stop-color="#89A86A" />
+                </linearGradient>
+                <radialGradient id="oasisGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#3E9E63" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#3E9E63" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="mountainGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#B0683A" stop-opacity="0.52" />
+                  <stop offset="100%" stop-color="#B0683A" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="800" height="560" fill="url(#seaGrad)" />
+              <path d="M 225 110 Q 245 125 235 150 T 265 215 T 305 305 T 345 415" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="10 10" />
+              <path d="M 0 0 L 205 0 L 218 85 L 245 170 L 295 275 L 330 375 L 352 465 L 325 560 L 0 560 Z" fill="url(#africaGrad)" stroke="#9A7B42" stroke-width="2.5" />
+              <path d="M 245 0 L 800 0 L 800 560 L 420 560 L 405 490 L 380 420 L 350 345 L 312 260 L 265 170 L 235 95 Z" fill="url(#arabiaGrad)" stroke="#9A7B42" stroke-width="2.5" />
+              <ellipse cx="305" cy="58" rx="95" ry="42" fill="url(#oasisGrad)" />
+              <ellipse cx="396" cy="292" rx="46" ry="30" fill="url(#oasisGrad)" />
+              <ellipse cx="472" cy="432" rx="34" ry="22" fill="url(#oasisGrad)" />
+              <ellipse cx="195" cy="495" rx="70" ry="45" fill="url(#oasisGrad)" />
+              <ellipse cx="415" cy="272" rx="38" ry="20" fill="url(#mountainGlow)" />
+              <ellipse cx="430" cy="406" rx="52" ry="34" fill="url(#mountainGlow)" />
+              <path d="M 385 268 L 398 250 L 412 268 M 404 272 L 416 254 L 428 272" fill="none" stroke="#8A4B28" stroke-width="2" stroke-linecap="round" />
+              <path d="M 418 388 L 431 370 L 444 388 M 438 412 L 451 396 L 464 412" fill="none" stroke="#8A4B28" stroke-width="2" stroke-linecap="round" />
+              <text x="95" y="155" class="map-region">MISIR</text>
+              <text x="105" y="455" class="map-region">HABEŞİSTAN</text>
+              <text x="275" y="345" class="map-sea-label" transform="rotate(64 275 345)">KIZILDENİZ (BAHR-I AHMER)</text>
+              <text x="530" y="195" class="map-region">ARAP YARIMADASI</text>
+              <text x="520" y="222" class="map-subregion">NECİD &amp; HİCAZ</text>
+              <text x="515" y="510" class="map-subregion">YEMEN YÖNÜ</text>
+              <g transform="translate(728, 72)">
+                <circle cx="0" cy="0" r="32" fill="rgba(15,76,58,0.88)" stroke="#F2D07B" stroke-width="2.2" />
+                <circle cx="0" cy="0" r="24" fill="none" stroke="rgba(242,208,123,0.45)" stroke-width="1" />
+                <text x="0" y="-11" text-anchor="middle" class="map-compass">K</text>
+                <path d="M 0 -7 L 5 10 L 0 5 L -5 10 Z" fill="#F2D07B" />
+              </g>
+              <g id="siyerRouteLayer"></g>
+              <g id="siyerPinsLayer"></g>
+            </svg>
+            <div class="map-float-controls" aria-label="Harita yakınlaştırma kontrolleri">
+              <button class="map-float-btn" id="btnMapFloatIn" type="button" title="Haritayı yakınlaştır" aria-label="Yakınlaştır">+</button>
+              <span class="map-float-badge" id="mapFloatZoomLabel">100%</span>
+              <button class="map-float-btn" id="btnMapFloatOut" type="button" title="Haritayı uzaklaştır" aria-label="Uzaklaştır">−</button>
+              <button class="map-float-btn map-float-reset" id="btnMapFloatReset" type="button" title="Haritayı sıfırla" aria-label="Haritayı sıfırla">⟲</button>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div id="siyerSub-harita">
+        <div class="filter-bar" style="margin-bottom:16px;">
+          <input type="search" id="siyerFilterInput" class="search-input" placeholder="Siyerde ara (ör. 450, 571, Hira, Bedir, Uhud, Hicret, Veda)..." />
+        </div>
+
+        <div class="story-grid" id="siyerGrid"></div>
+        </div>
+
+        <div id="siyerSub-kronoloji" class="hidden">
+          <div class="chrono-table-wrap">
+            <table class="chrono-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tarih</th>
+                  <th>Olay</th>
+                  <th>Mekan</th>
+                  <th>Harita</th>
+                </tr>
+              </thead>
+              <tbody id="siyerChronoBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. İNİŞ SIRASI OKUMA EKRANI (TOPLU MUSHAF + HEMEN ALTINDA TOPLU MEAL) -->
+      <section class="view" id="view-okuma">
+        <div class="reader-topbar">
+          <button class="btn btn-ghost" id="btnReaderBack" type="button">← İniş Sırasına Dön</button>
+          <div class="reader-mode-badge" id="readerOrderBadge">Vahiy #1</div>
+        </div>
+
+        <div class="surah-banner" id="surahBanner"></div>
+
+        <div class="mushaf-page-frame" style="margin-bottom:14px;">
+          <div class="mushaf-audio-tip">👆 Tek tık: Kelime • Basılı tut: Ayetleri peş peşe oku • Tekrar bas: Durdur</div>
+          <div class="bismillah-box" id="bismillahBox" style="border:none; background:transparent; margin-bottom:6px; padding:4px;">
+            <div class="ar-text" style="text-align:center;">بِسْمِ <span class="lafzatullah">اللَّهِ</span> الرَّحْمَٰنِ الرَّحِيمِ</div>
+          </div>
+          <div class="mushaf-text-flow" id="vahiyArabicBlock"></div>
+        </div>
+
+        <div class="meal-book-frame" style="max-width:100%;">
+          <div class="meal-book-header" style="padding-bottom:10px; margin-bottom:12px;">
+            <h3 style="font-size:1.2rem;">Türkçe Meali</h3>
+          </div>
+          <div class="meal-book-body" id="vahiyMealBlock"></div>
+        </div>
+
+        <div class="reader-footer-nav">
+          <button class="btn btn-outline" id="btnPrevSurah" type="button">← Önceki Vahiy</button>
+          <button class="btn btn-primary" id="btnNextSurah" type="button">Sonraki Vahiy →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobil Alt Navigasyon (Ana Sayfa + 5 Ana Bölüm) -->
+    <nav class="bottom-nav" aria-label="Mobil menü">
+      <button class="bnav-btn active" data-tab="anasayfa" type="button">
+        <span class="bnav-ico">🏠</span>
+        <span>Ana</span>
+      </button>
+      <button class="bnav-btn" data-tab="mushaf" type="button">
+        <span class="bnav-ico">📗</span>
+        <span>Mushaf</span>
+      </button>
+      <button class="bnav-btn" data-tab="meal" type="button">
+        <span class="bnav-ico">📜</span>
+        <span>Meal</span>
+      </button>
+      <button class="bnav-btn" data-tab="inis" type="button">
+        <span class="bnav-ico">⏳</span>
+        <span>İniş</span>
+      </button>
+      <button class="bnav-btn" data-tab="hikayeler" type="button">
+        <span class="bnav-ico">✦</span>
+        <span>Hikaye</span>
+      </button>
+      <button class="bnav-btn" data-tab="siyer" type="button">
+        <span class="bnav-ico">🗺</span>
+        <span>Siyer</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Ayet Hikayesi / Not Modalı -->
+  <div class="modal-backdrop hidden" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-gold" id="modalBadge">İniş Hikayesi</span>
+          <h3 id="modalTitle">Ayet Bağlamı</h3>
+        </div>
+        <button class="icon-btn" id="btnCloseModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Sinematik Mini Belgesel Oynatıcı Modalı (60 FPS Canvas + Doğal Spiker Sesi) -->
+  <div class="cinema-backdrop hidden" id="cinemaModal" role="dialog" aria-modal="true" aria-labelledby="cinemaTitle">
+    <div class="cinema-player">
+      <div class="cinema-stage" id="cinemaStage">
+        <canvas class="cinema-canvas" id="cinemaCanvas"></canvas>
+        <div class="cinema-letterbox-top" aria-hidden="true"></div>
+        <div class="cinema-letterbox-bottom" aria-hidden="true"></div>
+
+        <!-- Üst İlerleme Çubuğu ve Bilgi -->
+        <div class="cinema-top">
+          <div class="cinema-progress-row" id="cinemaProgressRow"></div>
+          <div class="cinema-header-bar">
+            <div class="cinema-meta-badges">
+              <span class="story-order-badge" id="cinemaOrderBadge">#1</span>
+              <span class="cinema-meta-text" id="cinemaMetaText">610 Ramazan • Hira Mağarası</span>
+            </div>
+            <button class="cinema-close-btn" id="btnCloseCinema" type="button" aria-label="Kapat">✕</button>
+          </div>
+        </div>
+
+        <!-- İnen Ayet / Kaynakça İçin Şeffaf Orta Katman (Yalnızca Ayet ve Kaynakça Sahnelerinde Görünür) -->
+        <div class="cinema-center-overlay hidden" id="cinemaCenterOverlay"></div>
+
+        <!-- Alt Belgesel Altyazı Şeridi (Lower-Third) -->
+        <div class="cinema-lower-third" id="cinemaLowerThird">
+          <div class="cinema-lt-head">
+            <span class="cinema-scene-tag" id="cinemaSceneTag">Sahne 1</span>
+            <h2 class="cinema-lt-title" id="cinemaTitle"></h2>
+          </div>
+          <div class="cinema-lt-text" id="cinemaSubtitle"></div>
+        </div>
+
+        <!-- Alt Video Kontrolleri -->
+        <div class="cinema-controls">
+          <div class="cinema-ctrl-left">
+            <button class="cinema-btn" id="btnCinemaPrev" type="button" title="Önceki Bölüm">⏮</button>
+            <button class="cinema-btn cinema-btn-main" id="btnCinemaPlayPause" type="button" title="Oynat / Duraklat">⏸</button>
+            <button class="cinema-btn" id="btnCinemaNext" type="button" title="Sonraki Bölüm">⏭</button>
+          </div>
+          <span class="cinema-scene-counter" id="cinemaSceneCounter">1 / 3</span>
+          <div class="cinema-ctrl-right">
+            <button class="cinema-btn" id="btnCinemaMute" type="button" title="Sesi Aç/Kapat">🔊 Ses Açık</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tam Ekran Okuma Modu İnce Üst & Alt Çubukları (Mushaf ve Meal) -->
+  <div class="fs-top-bar hidden" id="fsTopBar">
+    <span class="fs-top-info" id="fsTopInfo">Fâtiha • Sf. 1 • İniş: 5</span>
+    <div class="fs-top-actions">
+      <button class="fs-icon-btn" id="fsRibbonHandle" type="button" title="Tutup istediğin satıra sürükle veya dokun" aria-label="Yer işareti koy">🔖</button>
+      <button class="fs-icon-btn" id="btnFsGoRibbon" type="button" title="Kaldığım yere git" aria-label="Kaldığım yere git">📌</button>
+      <button class="fs-icon-btn" id="btnFsAudioToggle" type="button" title="Seslendirmeyi aç veya kapat" aria-label="Seslendir">🔇</button>
+      <button class="fs-exit-btn" id="btnFsExit" type="button" title="Tam ekrandan çık" aria-label="Tam ekrandan çık">✕ Çık</button>
+    </div>
+  </div>
+  <div class="fs-bottom-bar hidden" id="fsBottomBar">
+    <button class="fs-nav-btn" id="btnFsPrev" type="button">← Önceki</button>
+    <span class="fs-counter" id="fsPageCounter">1 / 604</span>
+    <button class="fs-nav-btn" id="btnFsNext" type="button">Sonraki →</button>
+  </div>
+
+  <!-- Hikaye ve Siyer için Sağ Kenar Hızlı Kaydırma Çubuğu -->
+  <div class="side-fast-scroller hidden" id="sideFastScroller" aria-label="Hızlı kaydırma çubuğu">
+    <div class="sfs-track" id="sfsTrack">
+      <div class="sfs-thumb" id="sfsThumb"></div>
+    </div>
+    <div class="sfs-bubble hidden" id="sfsBubble">#1</div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Çevrimdışı Veri Paketleri -->
+  <script src="data/quran-data.js"></script>
+  <script src="data/meal-diyanet-vakfi.js"></script>
+  <script src="data/meal-suat-yildirim.js"></script>
+  <script src="data/nuzul-hikayeleri.js"></script>
+  <script src="data/esbab-kaynakli.js"></script>
+  <script src="data/esbab-ek21.js"></script>
+  <script src="data/esbab-ek40.js"></script>
+  <script src="data/hikaye-kronoloji.js"></script>
+  <script src="data/vahiy-sirasi.js"></script>
+  <script src="data/siyer-atlasi.js"></script>
+  <script src="data/siyer-detay.js"></script>
+  <script src="data/siyer-ek13.js"></script>
+  <script src="data/ana-sayfa-veri.js"></script>
+  <script src="data/hayri-meal-map.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

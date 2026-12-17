@@ -1,0 +1,22 @@
+# Derleme çıktıları ve kurulum dosyaları
+*.apk
+*.aab
+*.apks
+
+# Android gizli imza / keystore dosyaları (ASLA yüklenmez)
+android/keystore/
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+# Android Gradle derleme ve kopya web varlıkları
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+
+# Geçici sistem dosyaları
+.DS_Store
+Thumbs.db
+*.tmp
