@@ -2880,7 +2880,7 @@ body.script-kolay .ar-word {
 
 /* v1.7.2: 7 Sekmeli Alt Menü (Daha Fazla eklendi) */
 .bottom-nav {
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
 
 .bottom-nav .bnav-btn {
@@ -4130,4 +4130,243 @@ body.reading-fullscreen .meal-book-frame {
   .fs-bottom-bar {
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
+}
+
+/* v2.0.1: Uzun Listelerde Akıcı Kaydırma (GPU / Offscreen Paint Atlatma) */
+.story-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 440px;
+}
+
+.timeline-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 175px;
+}
+
+/* v2.1.0: Kompakt 5 Kutulu Kaldığın Yer Kartı */
+.home-resume-card {
+  padding: 10px 12px !important;
+}
+
+.home-resume-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.home-resume-top-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .home-resume-top-title {
+  color: var(--gold);
+}
+
+.home-resume-top .btn {
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.home-resume-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.home-resume-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+}
+
+.home-resume-box:active {
+  transform: scale(0.97);
+}
+
+.home-resume-box.has-saved {
+  border-color: rgba(15, 76, 58, 0.45);
+  background: rgba(15, 76, 58, 0.06);
+}
+
+[data-theme="dark"] .home-resume-box.has-saved {
+  border-color: rgba(242, 208, 123, 0.42);
+  background: rgba(242, 208, 123, 0.09);
+}
+
+.home-resume-box.is-latest {
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 1px var(--emerald);
+}
+
+[data-theme="dark"] .home-resume-box.is-latest {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.hrb-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+[data-theme="dark"] .hrb-label {
+  color: var(--gold);
+}
+
+.hrb-val {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* v2.1.0: İniş Sırası İçinde Gömülü Hikaye Kartı */
+.vahiy-mode-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.btn-vahiy-mode {
+  flex: none;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.vahiy-inline-hikaye-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vahiy-hikaye-card {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.vahiy-hikaye-cover {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background: #10241C;
+}
+
+.vahiy-hikaye-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vahiy-hikaye-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 24, 18, 0.25) 0%, rgba(10, 24, 18, 0.82) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  color: #FFFDF8;
+}
+
+.vahiy-hikaye-cover-overlay strong {
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.vahiy-hikaye-cover-overlay small {
+  font-size: 0.76rem;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.vahiy-hikaye-body {
+  padding: 12px 14px;
+}
+
+.vahiy-hikaye-body p {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.vahiy-hikaye-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* v2.1.0: Mushaf 3D Kitap Sayfa Çevirme Sahnesi */
+#view-mushaf .mushaf-page-frame {
+  position: relative;
+  perspective: 1500px;
+  overflow: hidden;
+}
+
+#mushafPageBody {
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.mushaf-turn-peek {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  background: radial-gradient(circle at center, rgba(196, 147, 63, 0.14), rgba(15, 76, 58, 0.06));
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 1;
+}
+
+[data-theme="dark"] .mushaf-turn-peek {
+  color: var(--gold);
+  background: radial-gradient(circle at center, rgba(242, 208, 123, 0.12), rgba(0, 0, 0, 0.4));
+}
+
+.mushaf-turn-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
 }

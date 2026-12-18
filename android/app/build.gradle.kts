@@ -20,8 +20,8 @@ android {
         applicationId = "com.kuranrehberi.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 45
-        versionName = "2.0.0"
+        versionCode = 47
+        versionName = "2.1.0"
     }
 
     flavorDimensions += "edition"

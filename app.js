@@ -621,12 +621,8 @@
       }, 120);
       return;
     }
-    if (scope === "hikayeler" && state.hikayeBookmark) {
-      switchTab("hikayeler");
-      setTimeout(() => {
-        const el = document.querySelector(`#storiesGrid .story-card[data-kno="${state.hikayeBookmark.kno}"]`);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 120);
+    if (scope === "hikayeler") {
+      switchTab("inis");
       return;
     }
     if (scope === "siyer" && state.siyerBookmark) {
@@ -660,92 +656,87 @@
     }
     if (hicriEl) hicriEl.textContent = "🌙 " + formatHijriDateTR(now);
 
-    // 2. Kaldığın Yerden Devam Et
+    // 2. Kaldığın Yerden Devam Et (Kompakt 5 Kutulu Sabit Izgara)
     const resumeEl = document.getElementById("homeResumeCard");
     if (resumeEl) {
-      const entries = [];
-      if (state.mushafBookmark) {
-        entries.push({
+      const slots = [
+        {
           scope: "mushaf",
-          ts: state.mushafBookmark.ts || 1,
-          short: `📗 Mushaf Sf. ${state.mushafBookmark.page}`,
-          title: `Mushaf — Sayfa ${state.mushafBookmark.page}`,
-          sub: state.mushafBookmark.label || "Kayıtlı Mushaf yer işareti"
-        });
-      }
-      if (state.mealBookmark) {
-        entries.push({
+          label: "📗 Mushaf",
+          saved: Boolean(state.mushafBookmark),
+          ts: state.mushafBookmark ? (state.mushafBookmark.ts || 1) : 0,
+          val: state.mushafBookmark ? `Sf. ${state.mushafBookmark.page}` : "Başla",
+          fullTitle: state.mushafBookmark ? `Mushaf • Sf. ${state.mushafBookmark.page}` : ""
+        },
+        {
           scope: "meal",
-          ts: state.mealBookmark.ts || 1,
-          short: `📜 Meal (Mushaf): ${state.mealBookmark.name}`,
-          title: `Meal (Mushaf Sıralı) — ${state.mealBookmark.name}${state.mealBookmark.ayahNum ? " • " + state.mealBookmark.ayahNum + ". Ayet" : ""}`,
-          sub: `${getMealSourceLabel()} • Mushaf Sırası`
-        });
-      }
-      if (state.mealNuzulBookmark) {
-        entries.push({
+          label: "📜 Meal",
+          saved: Boolean(state.mealBookmark),
+          ts: state.mealBookmark ? (state.mealBookmark.ts || 1) : 0,
+          val: state.mealBookmark
+            ? `${state.mealBookmark.name}${state.mealBookmark.ayahNum ? " " + state.mealBookmark.ayahNum : ""}`
+            : "Başla",
+          fullTitle: state.mealBookmark
+            ? `Meal • ${state.mealBookmark.name}${state.mealBookmark.ayahNum ? " " + state.mealBookmark.ayahNum + ". Ayet" : ""}`
+            : ""
+        },
+        {
           scope: "mealNuzul",
-          ts: state.mealNuzulBookmark.ts || 1,
-          short: `⏳ Meal (İniş): #${state.mealNuzulBookmark.vahiyNo || 1} ${state.mealNuzulBookmark.name}`,
-          title: `Meal (İniş Sıralı) — #${state.mealNuzulBookmark.vahiyNo || 1} ${state.mealNuzulBookmark.name}${state.mealNuzulBookmark.ayahNum ? " • " + state.mealNuzulBookmark.ayahNum + ". Ayet" : ""}`,
-          sub: `${getMealSourceLabel()} • İniş Sırası`
-        });
-      }
-      if (state.inisBookmark) {
-        entries.push({
+          label: "⏳ Meal İniş",
+          saved: Boolean(state.mealNuzulBookmark),
+          ts: state.mealNuzulBookmark ? (state.mealNuzulBookmark.ts || 1) : 0,
+          val: state.mealNuzulBookmark ? `#${state.mealNuzulBookmark.vahiyNo || 1} ${state.mealNuzulBookmark.name}` : "Başla",
+          fullTitle: state.mealNuzulBookmark ? `Meal (İniş) • #${state.mealNuzulBookmark.vahiyNo || 1} ${state.mealNuzulBookmark.name}` : ""
+        },
+        {
           scope: "inis",
-          ts: state.inisBookmark.ts || 1,
-          short: `⏳ İniş #${state.inisBookmark.no}`,
-          title: `İniş Sırası — Vahiy #${state.inisBookmark.no}`,
-          sub: state.inisBookmark.label || "Kayıtlı İniş Sırası yer işareti"
-        });
-      }
-      if (state.hikayeBookmark) {
-        entries.push({
-          scope: "hikayeler",
-          ts: state.hikayeBookmark.ts || 1,
-          short: `✦ Hikaye #${state.hikayeBookmark.kno}`,
-          title: `İniş Hikayeleri — #${state.hikayeBookmark.kno}`,
-          sub: state.hikayeBookmark.label || "Kayıtlı Esbâb-ı Nüzûl yer işareti"
-        });
-      }
-      if (state.siyerBookmark) {
-        entries.push({
+          label: "⏳ İniş",
+          saved: Boolean(state.inisBookmark),
+          ts: state.inisBookmark ? (state.inisBookmark.ts || 1) : 0,
+          val: state.inisBookmark ? `#${state.inisBookmark.no}` : "Başla",
+          fullTitle: state.inisBookmark ? `İniş Sırası • #${state.inisBookmark.no} ${state.inisBookmark.label || ""}` : ""
+        },
+        {
           scope: "siyer",
-          ts: state.siyerBookmark.ts || 1,
-          short: `🗺 Siyer #${state.siyerBookmark.no}`,
-          title: `Siyer Atlası — #${state.siyerBookmark.no}`,
-          sub: state.siyerBookmark.label || "Kayıtlı Siyer yer işareti"
-        });
-      }
-      entries.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          label: "🗺 Siyer",
+          saved: Boolean(state.siyerBookmark),
+          ts: state.siyerBookmark ? (state.siyerBookmark.ts || 1) : 0,
+          val: state.siyerBookmark ? `#${state.siyerBookmark.no}` : "Başla",
+          fullTitle: state.siyerBookmark ? `Siyer • #${state.siyerBookmark.no} ${state.siyerBookmark.label || ""}` : ""
+        }
+      ];
 
-      if (entries.length) {
-        const latest = entries[0];
-        const others = entries.slice(1);
-        resumeEl.innerHTML = `
-          <div class="home-resume-main">
-            <div class="home-resume-info">
-              <strong>🔖 Kaldığın Yer: ${escapeHtml(latest.title)}</strong>
-              <small>${escapeHtml(latest.sub)}</small>
-            </div>
-            <button class="btn btn-primary" type="button" data-resume-scope="${latest.scope}">Devam Et →</button>
+      const savedSlots = slots.filter((x) => x.saved).sort((a, b) => b.ts - a.ts);
+      const latest = savedSlots[0] || null;
+
+      resumeEl.innerHTML = `
+        <div class="home-resume-top">
+          <div class="home-resume-top-title">
+            <span>🔖</span>
+            <span>${latest ? escapeHtml(latest.fullTitle) : "Kaldığın Yerler"}</span>
           </div>
-          ${others.length ? `<div class="home-resume-pills">${others.map((o) => `<button class="home-resume-chip" type="button" data-resume-scope="${o.scope}">${escapeHtml(o.short)}</button>`).join("")}</div>` : ""}
-        `;
-      } else {
-        resumeEl.innerHTML = `
-          <div class="home-resume-main">
-            <div class="home-resume-info">
-              <strong>🔖 Kaldığın Yerden Devam Et</strong>
-              <small>Herhangi bir bölümde yer işareti koyduğunda burada tek dokunuşla görünür.</small>
-            </div>
-            <button class="btn btn-primary" type="button" data-resume-scope="mushaf">Mushaf'a Başla →</button>
-          </div>
-        `;
-      }
+          <button class="btn btn-primary" type="button" data-resume-scope="${latest ? latest.scope : "mushaf"}">${latest ? "Devam Et →" : "Başla →"}</button>
+        </div>
+        <div class="home-resume-grid-5">
+          ${slots.map((s) => `
+            <button class="home-resume-box ${s.saved ? "has-saved" : ""} ${latest && latest.scope === s.scope ? "is-latest" : ""}" type="button" data-resume-scope="${s.scope}" title="${escapeHtml(s.fullTitle || s.label)}">
+              <span class="hrb-label">${escapeHtml(s.label)}</span>
+              <span class="hrb-val">${escapeHtml(s.val)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
       resumeEl.querySelectorAll("[data-resume-scope]").forEach((btn) => {
-        btn.addEventListener("click", () => jumpToBookmarkScope(btn.dataset.resumeScope));
+        btn.addEventListener("click", () => {
+          const sc = btn.dataset.resumeScope;
+          if (sc === "mushaf" && !state.mushafBookmark) { switchTab("mushaf"); return; }
+          if (sc === "meal" && !state.mealBookmark) { state.mealOrder = "mushaf"; switchTab("meal"); return; }
+          if (sc === "mealNuzul" && !state.mealNuzulBookmark) { state.mealOrder = "nuzul"; switchTab("meal"); return; }
+          if (sc === "inis" && !state.inisBookmark) { switchTab("inis"); return; }
+          if (sc === "siyer" && !state.siyerBookmark) { switchTab("siyer"); return; }
+          jumpToBookmarkScope(sc);
+        });
       });
     }
 
@@ -903,7 +894,9 @@
     }
   }
 
-  // Sekme Değiştirme
+  const renderedTabs = { anasayfa: false, mushaf: false, meal: false, inis: false, hikayeler: false, siyer: false };
+
+  // Sekme Değiştirme (Tembel / Lazy Yükleme ile Anında Açılış)
   function switchTab(tabName) {
     currentTab = tabName;
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
@@ -929,11 +922,42 @@
     }
     if (tabName !== "meal" && window.stopMealTts) window.stopMealTts();
 
-    if (tabName === "anasayfa") renderAnaSayfa();
+    if (tabName === "anasayfa") { renderAnaSayfa(); renderedTabs.anasayfa = true; }
     if (tabName === "gunluk") renderDailyView();
-    if (tabName === "mushaf") renderMushafPage(state.mushafPage || 1);
-    if (tabName === "meal") renderMealSurah(state.mealSurah || 1);
-    if (tabName === "siyer") { renderSiyerMap(); renderSiyerGrid(); }
+    if (tabName === "mushaf") {
+      if (!renderedTabs.mushaf) {
+        initMushafControls();
+        const p0 = (state.mushafBookmark && state.mushafBookmark.page) ? state.mushafBookmark.page : (state.mushafPage || 1);
+        renderMushafPage(p0);
+        renderedTabs.mushaf = true;
+      } else {
+        renderMushafPage(state.mushafPage || 1);
+      }
+    }
+    if (tabName === "meal") {
+      if (!renderedTabs.meal) {
+        initMealTab();
+        const s0 = (state.mealBookmark && state.mealBookmark.surahId) ? state.mealBookmark.surahId : (state.mealSurah || 1);
+        renderMealSurah(s0);
+        renderedTabs.meal = true;
+      } else {
+        renderMealSurah(state.mealSurah || 1);
+      }
+    }
+    if (tabName === "inis" && !renderedTabs.inis) {
+      renderNuzulTimeline();
+      renderedTabs.inis = true;
+    }
+    if (tabName === "hikayeler" && !renderedTabs.hikayeler) {
+      renderStoriesGrid();
+      renderedTabs.hikayeler = true;
+    }
+    if (tabName === "siyer" && !renderedTabs.siyer) {
+      renderSiyerMap();
+      renderSiyerGrid();
+      renderSiyerExtras();
+      renderedTabs.siyer = true;
+    }
     if (tabName === "arama") updateSavedCounters();
     updateGlobalRibbonUI();
     if (window.updateSideFastScroller) window.updateSideFastScroller();
@@ -1493,12 +1517,71 @@
   const expandedVahiyModes = new Map();
 
   function getVahiyMode(vNo) {
-    return expandedVahiyModes.get(vNo) || { mushaf: false, meal: false };
+    return expandedVahiyModes.get(vNo) || { mushaf: false, meal: false, hikaye: false };
+  }
+
+  function getStoriesForVahiy(v) {
+    return (NUZUL.ayahStories || []).filter(
+      (st) => st.surah === v.surah && st.from <= v.to && st.to >= v.from
+    );
+  }
+
+  function buildVahiyHikayeHtml(v, surah) {
+    const matched = getStoriesForVahiy(v);
+    if (matched.length) {
+      return `
+        <div class="vahiy-inline-hikaye-wrap">
+          ${matched.map((st) => {
+            const rLbl = st.from === st.to ? `${st.from}. Ayet` : `${st.from}–${st.to}. Ayetler`;
+            return `
+              <div class="vahiy-hikaye-card">
+                <div class="vahiy-hikaye-cover">
+                  <img src="${escapeHtml(st.gorsel || "images/hira.jpg")}" alt="${escapeHtml(st.yer || st.baslik)}" loading="lazy" decoding="async" />
+                  <div class="vahiy-hikaye-cover-overlay">
+                    <strong>✦ ${escapeHtml(st.baslik)}</strong>
+                    <small>📅 ${escapeHtml(st.tarih || v.tarih || "")} • 📍 ${escapeHtml(st.yer || v.yer || "")} • ${escapeHtml(surah.name)} ${rLbl}</small>
+                  </div>
+                </div>
+                <div class="vahiy-hikaye-body">
+                  ${renderParagraphs(st.olay)}
+                  ${renderSourcesBox(st.kaynaklar)}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+    const surahNote = (NUZUL.surahStories && NUZUL.surahStories[v.surah]) || null;
+    const fallbackImg = v.donem === "Medeni" ? "images/medine-mescid.jpg" : "images/mekke-kabe.jpg";
+    const paras = [];
+    if (v.eklenmeNotu) paras.push(v.eklenmeNotu);
+    if (surahNote && surahNote.context && !v.eklenmeNotu.includes(surahNote.context.slice(0, 25))) {
+      paras.push(surahNote.context);
+    }
+    if (surahNote && surahNote.summary) paras.push(surahNote.summary);
+    return `
+      <div class="vahiy-inline-hikaye-wrap">
+        <div class="vahiy-hikaye-card">
+          <div class="vahiy-hikaye-cover">
+            <img src="${fallbackImg}" alt="${escapeHtml(v.yer || surah.name)}" loading="lazy" decoding="async" />
+            <div class="vahiy-hikaye-cover-overlay">
+              <strong>✦ ${escapeHtml(surah.name)} Suresi — Nüzûl Ortamı ve Hikayesi</strong>
+              <small>📅 ${escapeHtml(v.tarih || "")} • 🕊 ${escapeHtml(v.yas || "")} • 📍 ${escapeHtml(v.yer || "")}</small>
+            </div>
+          </div>
+          <div class="vahiy-hikaye-body">
+            ${renderParagraphs(paras)}
+            ${v.kaynak ? `<div class="vahiy-source-mini" style="margin-top:8px;"><strong>Kaynak:</strong> ${escapeHtml(v.kaynak)}</div>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function buildVahiyInlineHtml(v, surah, mode) {
-    const m = mode || { mushaf: true, meal: true };
-    if (!m.mushaf && !m.meal) return "";
+    const m = mode || { mushaf: true, meal: true, hikaye: false };
+    if (!m.mushaf && !m.meal && !m.hikaye) return "";
     const ayahCount = (v.to - v.from) + 1;
     const slice = surah.ayahs.slice(v.from - 1, v.to);
     const showBismillah = v.from === 1 && surah.id !== 1 && surah.id !== 9;
@@ -1540,11 +1623,13 @@
           `;
         })()
       : "";
+    const hikayeBlock = m.hikaye ? buildVahiyHikayeHtml(v, surah) : "";
 
     return `
       <div class="vahiy-inline-detail" data-vno="${v.no}">
         ${arBlock}
         ${mealBlock}
+        ${hikayeBlock}
         <div class="vahiy-inline-footer">
           <button class="btn btn-outline vahiy-collapse-btn" type="button" data-vno="${v.no}">▲ Kapat ve Aşağı Devam Et</button>
         </div>
@@ -1555,9 +1640,13 @@
   function applyVahiyCardState(card, v, surah, mode) {
     const existing = card.querySelector(".vahiy-inline-detail");
     if (existing) existing.remove();
-    const isAnyOpen = Boolean(mode.mushaf || mode.meal);
+    const isAnyOpen = Boolean(mode.mushaf || mode.meal || mode.hikaye);
     if (isAnyOpen) {
-      expandedVahiyModes.set(v.no, { mushaf: Boolean(mode.mushaf), meal: Boolean(mode.meal) });
+      expandedVahiyModes.set(v.no, {
+        mushaf: Boolean(mode.mushaf),
+        meal: Boolean(mode.meal),
+        hikaye: Boolean(mode.hikaye)
+      });
       card.insertAdjacentHTML("beforeend", buildVahiyInlineHtml(v, surah, mode));
       card.classList.add("is-expanded");
       bindVahiyInlineEvents(card);
@@ -1567,6 +1656,8 @@
     }
     const mBtn = card.querySelector('.btn-vahiy-mode[data-mode="mushaf"]');
     const lBtn = card.querySelector('.btn-vahiy-mode[data-mode="meal"]');
+    const hBtn = card.querySelector('.btn-vahiy-mode[data-mode="hikaye"]');
+    const sCount = Number((hBtn && hBtn.dataset.scount) || 0);
     if (mBtn) {
       mBtn.classList.toggle("active", Boolean(mode.mushaf));
       mBtn.textContent = mode.mushaf ? "📗 Mushafı Kapat" : "📗 Mushaf Oku";
@@ -1574,6 +1665,12 @@
     if (lBtn) {
       lBtn.classList.toggle("active", Boolean(mode.meal));
       lBtn.textContent = mode.meal ? "📜 Meali Kapat" : "📜 Meal Oku";
+    }
+    if (hBtn) {
+      hBtn.classList.toggle("active", Boolean(mode.hikaye));
+      hBtn.textContent = mode.hikaye
+        ? "✦ Hikayeyi Kapat"
+        : (sCount > 1 ? `✦ Hikayesi (${sCount})` : "✦ Hikayesi");
     }
   }
 
@@ -1585,9 +1682,10 @@
     const surah = surahById.get(v.surah);
     if (!surah) return;
     const cur = getVahiyMode(vNo);
-    const next = { mushaf: cur.mushaf, meal: cur.meal };
+    const next = { mushaf: cur.mushaf, meal: cur.meal, hikaye: cur.hikaye };
     if (which === "mushaf") next.mushaf = !cur.mushaf;
     else if (which === "meal") next.meal = !cur.meal;
+    else if (which === "hikaye") next.hikaye = !cur.hikaye;
     applyVahiyCardState(card, v, surah, next);
   }
 
@@ -1599,11 +1697,11 @@
     const surah = surahById.get(v.surah);
     if (!surah) return;
     const cur = getVahiyMode(vNo);
-    const isAnyOpen = cur.mushaf || cur.meal;
+    const isAnyOpen = cur.mushaf || cur.meal || cur.hikaye;
     if (isAnyOpen && !forceOpen) {
-      applyVahiyCardState(card, v, surah, { mushaf: false, meal: false });
+      applyVahiyCardState(card, v, surah, { mushaf: false, meal: false, hikaye: false });
     } else {
-      applyVahiyCardState(card, v, surah, { mushaf: true, meal: true });
+      applyVahiyCardState(card, v, surah, { mushaf: true, meal: true, hikaye: false });
     }
   }
 
@@ -1656,7 +1754,11 @@
         const ayahRange = v.from === v.to ? `${v.from}. Ayet` : `${v.from}–${v.to}. Ayetler`;
         const hasRibbon = savedNo === v.no;
         const mode = getVahiyMode(v.no);
-        const isOpen = Boolean(mode.mushaf || mode.meal);
+        const isOpen = Boolean(mode.mushaf || mode.meal || mode.hikaye);
+        const sCount = getStoriesForVahiy(v).length;
+        const hikayeLabel = mode.hikaye
+          ? "✦ Hikayeyi Kapat"
+          : (sCount > 1 ? `✦ Hikayesi (${sCount})` : "✦ Hikayesi");
         return `
         <article class="timeline-card ${isMedeni ? "medeni" : ""} ${hasRibbon ? "has-ribbon" : ""} ${isOpen ? "is-expanded" : ""}" data-vno="${v.no}" data-label="${escapeHtml(s.name)} ${ayahRange}">
           <div class="timeline-card-summary">
@@ -1680,6 +1782,7 @@
             <div class="vahiy-mode-actions">
               <button class="btn-vahiy-mode ${mode.mushaf ? "active" : ""}" type="button" data-mode="mushaf">${mode.mushaf ? "📗 Mushafı Kapat" : "📗 Mushaf Oku"}</button>
               <button class="btn-vahiy-mode ${mode.meal ? "active" : ""}" type="button" data-mode="meal">${mode.meal ? "📜 Meali Kapat" : "📜 Meal Oku"}</button>
+              <button class="btn-vahiy-mode ${mode.hikaye ? "active" : ""}" type="button" data-mode="hikaye" data-scount="${sCount}">${hikayeLabel}</button>
             </div>
           </div>
           ${isOpen ? buildVahiyInlineHtml(v, s, mode) : ""}
@@ -2122,7 +2225,7 @@
         return `
         <article class="story-card ${hasRibbon ? "has-ribbon" : ""}" data-sno="${ev.no}" data-label="${escapeHtml(ev.baslik)}">
           <div class="story-cover">
-            <img src="${escapeHtml(ev.gorsel || "images/mekke-kabe.jpg")}" alt="${escapeHtml(ev.yer)}" loading="lazy" />
+            <img src="${escapeHtml(ev.gorsel || "images/mekke-kabe.jpg")}" alt="${escapeHtml(ev.yer)}" loading="lazy" decoding="async" />
             <div class="story-cover-overlay">
               <div class="story-cover-top">
                 <span class="story-order-badge">${hasRibbon ? `<span class="ribbon-marker-tag" title="Basılı tut: Kaldır">🔖</span> ` : ""}#${ev.no} Siyer</span>
@@ -4094,18 +4197,54 @@
       });
     }
 
-    // Mobil / APK için iki parmakla SADECE ayetleri yakınlaştırma + Tek parmakla sağa-sola sayfa geçişi
+    // Mobil / APK için iki parmakla SADECE ayetleri yakınlaştırma + Gerçekçi 3D Kitap Sayfa Çevirme (Yarısından fazlası çevrilince geçer, yoksa geri döner)
     const mushafFrame = document.querySelector("#view-mushaf .mushaf-page-frame");
-    if (mushafFrame) {
+    const mushafBodyEl = document.getElementById("mushafPageBody");
+    if (mushafFrame && mushafBodyEl) {
+      let peekEl = mushafFrame.querySelector(".mushaf-turn-peek");
+      if (!peekEl) {
+        peekEl = document.createElement("div");
+        peekEl.className = "mushaf-turn-peek";
+        mushafFrame.insertBefore(peekEl, mushafBodyEl);
+      }
+      let shadowEl = mushafFrame.querySelector(".mushaf-turn-shadow");
+      if (!shadowEl) {
+        shadowEl = document.createElement("div");
+        shadowEl.className = "mushaf-turn-shadow";
+        mushafFrame.appendChild(shadowEl);
+      }
+
       let pinchStartDist = 0;
       let pinchStartScale = 1;
       let swipeStartX = 0;
       let swipeStartY = 0;
       let swipeActive = false;
+      let dragAxis = ""; // "x" | "y" | ""
+      let lastDx = 0;
+      let turnBusy = false;
+
+      const resetPageTransform = (animated = true) => {
+        mushafBodyEl.style.transition = animated ? "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+        mushafBodyEl.style.transform = "rotateY(0deg)";
+        peekEl.style.opacity = "0";
+        shadowEl.style.opacity = "0";
+        if (animated) {
+          setTimeout(() => {
+            if (!swipeActive && !turnBusy) {
+              mushafBodyEl.style.transition = "";
+              mushafBodyEl.style.transform = "";
+              mushafBodyEl.style.transformOrigin = "";
+            }
+          }, 300);
+        }
+      };
 
       mushafFrame.addEventListener("touchstart", (e) => {
+        if (turnBusy) return;
         if (e.touches.length === 2) {
           swipeActive = false;
+          dragAxis = "";
+          resetPageTransform(false);
           pinchStartDist = Math.hypot(
             e.touches[0].clientX - e.touches[1].clientX,
             e.touches[0].clientY - e.touches[1].clientY
@@ -4113,12 +4252,15 @@
           pinchStartScale = Number(state.mushafFontScale) || 1;
         } else if (e.touches.length === 1) {
           swipeActive = true;
+          dragAxis = "";
+          lastDx = 0;
           swipeStartX = e.touches[0].clientX;
           swipeStartY = e.touches[0].clientY;
         }
       }, { passive: true });
 
       mushafFrame.addEventListener("touchmove", (e) => {
+        if (turnBusy) return;
         if (e.touches.length === 2 && pinchStartDist > 0) {
           swipeActive = false;
           e.preventDefault();
@@ -4129,29 +4271,97 @@
           const ratio = dist / pinchStartDist;
           state.mushafFontScale = Math.max(0.75, Math.min(2.2, +(pinchStartScale * ratio).toFixed(2)));
           applyPreferences();
+          return;
         }
+        if (!swipeActive || e.touches.length !== 1) return;
+
+        const dx = e.touches[0].clientX - swipeStartX;
+        const dy = e.touches[0].clientY - swipeStartY;
+        if (!dragAxis) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          dragAxis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "x" : "y";
+        }
+        if (dragAxis !== "x") return;
+
+        const curP = state.mushafPage || 1;
+        // RTL Kur'an yönü: soldan sağa (dx > 0) = Sonraki Sayfa, sağdan sola (dx < 0) = Önceki Sayfa
+        const canNext = dx > 0 && curP < 604;
+        const canPrev = dx < 0 && curP > 1;
+        if (!canNext && !canPrev) {
+          lastDx = 0;
+          return;
+        }
+
+        e.preventDefault();
+        lastDx = dx;
+        const w = Math.max(240, mushafFrame.clientWidth || window.innerWidth);
+        const progress = Math.min(1, Math.abs(dx) / w);
+        const deg = progress * 88;
+
+        mushafBodyEl.style.transition = "none";
+        if (dx > 0) {
+          mushafBodyEl.style.transformOrigin = "right center";
+          mushafBodyEl.style.transform = `rotateY(${deg.toFixed(1)}deg)`;
+          peekEl.textContent = progress >= 0.5 ? `📖 Sayfa ${curP + 1} (Bırak: Geç)` : `Sayfa ${curP + 1} →`;
+          shadowEl.style.background = `linear-gradient(90deg, rgba(0,0,0,0) ${Math.round((1 - progress) * 60)}%, rgba(0,0,0,${(progress * 0.34).toFixed(2)}) 100%)`;
+        } else {
+          mushafBodyEl.style.transformOrigin = "left center";
+          mushafBodyEl.style.transform = `rotateY(${(-deg).toFixed(1)}deg)`;
+          peekEl.textContent = progress >= 0.5 ? `📖 Sayfa ${curP - 1} (Bırak: Geç)` : `← Sayfa ${curP - 1}`;
+          shadowEl.style.background = `linear-gradient(270deg, rgba(0,0,0,0) ${Math.round((1 - progress) * 60)}%, rgba(0,0,0,${(progress * 0.34).toFixed(2)}) 100%)`;
+        }
+        peekEl.style.opacity = String(Math.min(1, progress * 1.4).toFixed(2));
+        shadowEl.style.opacity = "1";
       }, { passive: false });
 
-      mushafFrame.addEventListener("touchend", (e) => {
+      mushafFrame.addEventListener("touchend", () => {
         if (pinchStartDist > 0) {
           pinchStartDist = 0;
           saveState();
           swipeActive = false;
+          dragAxis = "";
           return;
         }
-        if (swipeActive && e.changedTouches && e.changedTouches.length === 1) {
-          const dx = e.changedTouches[0].clientX - swipeStartX;
-          const dy = e.changedTouches[0].clientY - swipeStartY;
-          swipeActive = false;
-          if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-            const curP = state.mushafPage || 1;
-            // Gerçek Kur'an-ı Kerim Mushafı yönü (sağdan sola açılan kitap): soldan sağa çekince Sonraki Sayfa, sağdan sola çekince Önceki Sayfa
-            if (dx > 0 && curP < 604) {
-              renderMushafPage(curP + 1, "next");
-            } else if (dx < 0 && curP > 1) {
-              renderMushafPage(curP - 1, "prev");
-            }
-          }
+        if (!swipeActive) return;
+        swipeActive = false;
+        if (dragAxis !== "x" || lastDx === 0) {
+          dragAxis = "";
+          return;
+        }
+        dragAxis = "";
+
+        const curP = state.mushafPage || 1;
+        const w = Math.max(240, mushafFrame.clientWidth || window.innerWidth);
+        const progress = Math.abs(lastDx) / w;
+        const goNext = lastDx > 0 && curP < 604;
+        const goPrev = lastDx < 0 && curP > 1;
+
+        // Yarısından fazlası çevrildiyse (progress >= 0.5) yeni sayfaya geç, değilse eski sayfaya geri dön
+        if (progress >= 0.5 && (goNext || goPrev)) {
+          turnBusy = true;
+          const targetPage = goNext ? curP + 1 : curP - 1;
+          mushafBodyEl.style.transition = "transform 0.2s ease-in";
+          mushafBodyEl.style.transform = goNext ? "rotateY(92deg)" : "rotateY(-92deg)";
+          setTimeout(() => {
+            renderMushafPage(targetPage);
+            mushafBodyEl.style.transition = "none";
+            mushafBodyEl.style.transformOrigin = goNext ? "left center" : "right center";
+            mushafBodyEl.style.transform = goNext ? "rotateY(-32deg)" : "rotateY(32deg)";
+            peekEl.style.opacity = "0";
+            shadowEl.style.opacity = "0";
+            requestAnimationFrame(() => {
+              mushafBodyEl.style.transition = "transform 0.26s cubic-bezier(0.22, 1, 0.36, 1)";
+              mushafBodyEl.style.transform = "rotateY(0deg)";
+              setTimeout(() => {
+                mushafBodyEl.style.transition = "";
+                mushafBodyEl.style.transform = "";
+                mushafBodyEl.style.transformOrigin = "";
+                turnBusy = false;
+              }, 270);
+            });
+          }, 200);
+        } else {
+          resetPageTransform(true);
         }
       }, { passive: true });
     }
@@ -4428,7 +4638,7 @@
               <summary>ℹ️ Uygulama Hakkında</summary>
               <div class="more-content">
                 <p><strong>Kur'an Rehberi</strong>, Kur'an-ı Kerim'i kolay hatla okumak, Türkçe mealiyle anlamak, 123 vahiy adımıyla iniş sırasını, 140 sahîh iniş hikayesini ve 60 bölümlük Siyer Atlası'nı sade ve %100 çevrimdışı arayüzle sunan ücretsiz, reklamsız bir eğitim/ibadet rehberidir.</p>
-                <p><strong>Sürüm:</strong> v2.0.0 (Play Store Release)</p>
+                <p><strong>Sürüm:</strong> v2.1.0 (Play Store Release)</p>
               </div>
             </details>`;
         }
@@ -4502,26 +4712,12 @@
     }
   }
 
-  // Başlat
+  // Başlat (Yalnızca Ana Sayfa anında çizilir; diğer sekmeler ilk açılışta tembel yüklenir)
   function init() {
     applyPreferences();
     bindEvents();
-    initMushafControls();
-    initMealTab();
-    const initialMushafPage = (state.mushafBookmark && state.mushafBookmark.page)
-      ? state.mushafBookmark.page
-      : (state.mushafPage || 1);
-    const initialMealSurah = (state.mealBookmark && state.mealBookmark.surahId)
-      ? state.mealBookmark.surahId
-      : (state.mealSurah || 1);
-    renderMushafPage(initialMushafPage);
-    renderMealSurah(initialMealSurah);
-    renderNuzulTimeline();
-    renderStoriesGrid();
-    renderSiyerMap();
-    renderSiyerGrid();
-    renderSiyerExtras();
     renderAnaSayfa();
+    renderedTabs.anasayfa = true;
     if (window.updateGlobalRibbonUI) window.updateGlobalRibbonUI();
     initSideFastScroller();
   }

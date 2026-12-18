@@ -1,5 +1,5 @@
-// Kur'an Rehberi — Çevrimdışı PWA Service Worker (v2.0.0)
-const CACHE_NAME = "kuran-rehberi-pwa-v2.0.0";
+// Kur'an Rehberi — Çevrimdışı PWA Service Worker (v2.1.0)
+const CACHE_NAME = "kuran-rehberi-pwa-v2.1.0";
 
 const CORE_ASSETS = [
   "./",

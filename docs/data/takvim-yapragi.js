@@ -146,12 +146,12 @@ window.TAKVIM_YAPRAGI_DATA = [
   },
   {
     kategori: "Tarih & İbret",
-    baslik: "Hz. Ömer'in (r.a.) Adalet Hassasiyeti",
+    baslik: "Halife Ömer b. Abdülazîz'in Adalet Hassasiyeti",
     yazi: [
-      "Rivayet edilir ki Hz. Ömer (r.a.) halifeliği sırasında gece devlet işleriyle meşgulken yanına şahsi bir mesele konuşmak için bir dostu gelir. Hz. Ömer hemen devlet hazinesine ait mumu söndürüp kendi kesesinden aldığı mumu yakar.",
+      "Rivayet edilir ki adaletiyle meşhur Halife Ömer b. Abdülazîz gece devlet işleriyle meşgulken yanına şahsi bir mesele konuşmak için bir dostu gelir. Halife hemen devlet hazinesine ait kandili söndürüp kendi kesesinden aldığı kandili yakar.",
       "Bu ince hassasiyet bize şunu öğretir: Adalet yalnızca büyük mahkemelerde değil, gündelik hayattaki en küçük emanette ve kamu hakkını gözetmekte kendini gösterir."
     ],
-    soz: "“Adalet mülkün temelidir.” — Hz. Ömer (r.a.)"
+    soz: "“Adalet mülkün temelidir.” — Klasik İslam Devlet Geleneği"
   },
   {
     kategori: "Ahlâk & Edep",
@@ -160,7 +160,7 @@ window.TAKVIM_YAPRAGI_DATA = [
       "İsraf yalnızca ekmeği çöpe atmak değildir; suyu gereksiz akıtmak, ışığı boşuna yakmak, ömrü faydasız işlerle tüketmek de birer israftır. Kur'an-ı Kerim 'Yiyiniz, içiniz fakat israf etmeyiniz' buyurarak dengeli bir hayat çizgisi sunar.",
       "İktisatlı yaşayan kimse hem kendi geçiminde darlığa düşmez hem de artırdığıyla bir ihtiyaç sahibinin yüzünü güldürebilir."
     ],
-    soz: "“İktisat eden darlığa düşmez.” — Hadis-i Şerif Meali"
+    soz: "“İktisat eden darlığa düşmez.” — Klasik İslam Hikmeti"
   },
   {
     kategori: "Maneviyat",
@@ -169,7 +169,7 @@ window.TAKVIM_YAPRAGI_DATA = [
       "Bazen insan bütün kapıların kapandığını, çarelerin tükendiğini zanneder. İşte tam o anda dua, kulun acziyetini sonsuz kudret sahibi Rabbine arz ettiği en büyük sığınaktır. Kur'an'da Rabbimiz 'Bana dua edin, size icabet edeyim' buyurur.",
       "Dua yalnızca darlıkta değil, bollukta ve huzurda da kalbin diri kalma sebebidir. Edilen hiçbir samimi dua boşa gitmez; ya dünyada istediğimiz gibi verilir, ya bir belayı defeder ya da ahirette kat kat mükâfat olarak karşımıza çıkar."
     ],
-    soz: "“Dua, ibadetin özüdür.” — Sünen-i Tirmizî"
+    soz: "“Dua, ibadetin ta kendisidir.” — Sünen-i Ebû Dâvûd & Tirmizî"
   },
   {
     kategori: "Hikmet & Tefekkür",
