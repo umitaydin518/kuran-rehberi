@@ -1236,6 +1236,7 @@
   }
 
   function renderMushafPage(pageNum, animDir = "") {
+    const prevPage = state.mushafPage || 0;
     const p = Math.max(1, Math.min(604, Number(pageNum) || 1));
     state.mushafPage = p;
     saveState();
@@ -1306,6 +1307,9 @@
     const nextBtn = document.getElementById("btnMushafNext");
     if (prevBtn) prevBtn.disabled = p <= 1;
     if (nextBtn) nextBtn.disabled = p >= 604;
+    if (animDir === "next" || animDir === "prev" || prevPage !== p) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   }
 
   // 1. GÜNLÜK ÖĞRENME
@@ -4051,9 +4055,10 @@
           swipeActive = false;
           if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.45) {
             const curP = state.mushafPage || 1;
-            if (dx < 0 && curP < 604) {
+            // Gerçek Kur'an-ı Kerim Mushafı yönü (sağdan sola açılan kitap): soldan sağa çekince Sonraki Sayfa, sağdan sola çekince Önceki Sayfa
+            if (dx > 0 && curP < 604) {
               renderMushafPage(curP + 1, "next");
-            } else if (dx > 0 && curP > 1) {
+            } else if (dx < 0 && curP > 1) {
               renderMushafPage(curP - 1, "prev");
             }
           }
@@ -4312,7 +4317,8 @@
     if (btnFsPrev) {
       btnFsPrev.addEventListener("click", () => {
         if (currentTab === "mushaf") {
-          renderMushafPage((state.mushafPage || 1) - 1, "prev");
+          // Mushaf sağdan sola kitap olduğu için soldaki buton Sonraki Sayfa (+1)
+          renderMushafPage((state.mushafPage || 1) + 1, "next");
         } else if (currentTab === "meal") {
           if (state.mealOrder === "nuzul") {
             renderMealNuzulStream(Math.max(1, mealNuzulActiveNo - 1), false);
@@ -4325,7 +4331,8 @@
     if (btnFsNext) {
       btnFsNext.addEventListener("click", () => {
         if (currentTab === "mushaf") {
-          renderMushafPage((state.mushafPage || 1) + 1, "next");
+          // Mushaf sağdan sola kitap olduğu için sağdaki buton Önceki Sayfa (-1)
+          renderMushafPage((state.mushafPage || 1) - 1, "prev");
         } else if (currentTab === "meal") {
           if (state.mealOrder === "nuzul") {
             renderMealNuzulStream(Math.min(VAHIY.length, mealNuzulActiveNo + 1), false);
@@ -4681,9 +4688,11 @@
       const nuzulNo = firstSurah ? firstSurah.nuzul : 1;
       if (infoEl) infoEl.textContent = `📖 ${sName} • Sf. ${p} • ${juzNo}. Cüz • İniş: ${nuzulNo}`;
       if (cntEl) cntEl.textContent = `${p} / 604`;
-      if (prevBtn) prevBtn.disabled = p <= 1;
-      if (nextBtn) nextBtn.disabled = p >= 604;
+      if (prevBtn) { prevBtn.textContent = "← Sonraki"; prevBtn.disabled = p >= 604; }
+      if (nextBtn) { nextBtn.textContent = "Önceki →"; nextBtn.disabled = p <= 1; }
     } else if (currentTab === "meal") {
+      if (prevBtn) prevBtn.textContent = "← Önceki";
+      if (nextBtn) nextBtn.textContent = "Sonraki →";
       if (state.mealOrder === "nuzul" && VAHIY.length) {
         const v = VAHIY[mealNuzulActiveNo - 1] || VAHIY[0];
         const s = v ? surahById.get(v.surah) : null;

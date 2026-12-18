@@ -20,8 +20,8 @@ android {
         applicationId = "com.kuranrehberi.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 38
-        versionName = "1.6.5"
+        versionCode = 41
+        versionName = "1.7.1"
     }
 
     signingConfigs {
