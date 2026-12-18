@@ -20,8 +20,22 @@ android {
         applicationId = "com.kuranrehberi.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 41
-        versionName = "1.7.1"
+        versionCode = 45
+        versionName = "2.0.0"
+    }
+
+    flavorDimensions += "edition"
+    productFlavors {
+        create("play") {
+            dimension = "edition"
+            applicationId = "com.kuranrehberi.app"
+            resValue("string", "app_name", "Kur\\'an Rehberi")
+        }
+        create("personal") {
+            dimension = "edition"
+            applicationId = "com.kuranrehberi.test"
+            resValue("string", "app_name", "Kur\\'an Rehberi Test")
+        }
     }
 
     signingConfigs {

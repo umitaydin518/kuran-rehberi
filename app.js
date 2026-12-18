@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const PLAY_SAFE_MODE = Boolean(window.PLAY_SAFE_MODE);
   const QURAN = window.QURAN_DATA || [];
   const MEAL_VAKFI = window.MEAL_VAKFI || {};
   const MEAL_YILDIRIM = window.MEAL_YILDIRIM || {};
@@ -61,6 +62,11 @@
   }
 
   let state = loadState();
+  if (PLAY_SAFE_MODE) {
+    state.mealSource = "elmalili";
+    state.audioEnabled = false;
+    document.body.classList.add("play-safe-mode");
+  }
   let currentTab = "anasayfa";
   let currentSurahId = null;
   let currentReadMode = "mushaf"; // "mushaf" | "nuzul"
@@ -775,17 +781,40 @@
       }
     }
 
-    // 4. Günün Sahîh Hadisi
+    // 4. Günün Sahîh Hadis-i Şerifi (Sahîh-i Buhârî, Sahîh-i Müslim, Riyâzü's-Sâlihîn)
     const hadithEl = document.getElementById("homeHadithCard");
     if (hadithEl && HOME_DATA.hadisler.length) {
       const h = HOME_DATA.hadisler[dayIdx % HOME_DATA.hadisler.length];
       hadithEl.innerHTML = `
         <div class="home-card-head">
-          <span class="home-card-tag">🕌 Günün Sahîh Hadisi</span>
+          <span class="home-card-tag">🕌 Günün Hadis-i Şerifi</span>
           <span class="home-card-sub">${escapeHtml(h.konu)}</span>
         </div>
-        <p class="home-hadith-text">“${escapeHtml(h.metin)}”</p>
-        <div class="home-source-line">📚 Kaynak: ${escapeHtml(h.kaynak)}</div>
+        <p class="home-hadith-quote">“${escapeHtml(h.metin)}”</p>
+        <div class="home-hadith-badge">📚 Sahîh Kaynak: ${escapeHtml(h.kaynak)}</div>
+      `;
+    }
+
+    // 4.5 Günün Takvim Yaprağı (Arka Yüz Yazısı)
+    const takvimEl = document.getElementById("homeTakvimCard");
+    const takvimList = Array.isArray(window.TAKVIM_YAPRAGI_DATA) ? window.TAKVIM_YAPRAGI_DATA : [];
+    if (takvimEl && takvimList.length) {
+      const t = takvimList[dayIdx % takvimList.length];
+      const miladiTxt = miladiEl ? miladiEl.textContent : "";
+      const hicriTxt = hicriEl ? hicriEl.textContent : "";
+      const paras = Array.isArray(t.yazi) ? t.yazi : [String(t.yazi || "")];
+      takvimEl.innerHTML = `
+        <div class="home-card-head">
+          <span class="home-card-tag">🗓 Günün Takvim Yaprağı</span>
+          <span class="home-card-sub">${escapeHtml(t.kategori || "Günün Yazısı")}</span>
+        </div>
+        <div class="takvim-leaf-meta">
+          <span>${escapeHtml(miladiTxt)}</span>
+          <span>${escapeHtml(hicriTxt)}</span>
+        </div>
+        <h4 class="takvim-leaf-title">${escapeHtml(t.baslik)}</h4>
+        <div class="takvim-leaf-body">${paras.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}</div>
+        ${t.soz ? `<div class="takvim-leaf-soz">✦ ${escapeHtml(t.soz)}</div>` : ""}
       `;
     }
 
@@ -1461,49 +1490,105 @@
       : "📌 Kaldığım Yere Git";
   }
 
-  const expandedVahiyNos = new Set();
+  const expandedVahiyModes = new Map();
 
-  function buildVahiyInlineHtml(v, surah) {
+  function getVahiyMode(vNo) {
+    return expandedVahiyModes.get(vNo) || { mushaf: false, meal: false };
+  }
+
+  function buildVahiyInlineHtml(v, surah, mode) {
+    const m = mode || { mushaf: true, meal: true };
+    if (!m.mushaf && !m.meal) return "";
     const ayahCount = (v.to - v.from) + 1;
     const slice = surah.ayahs.slice(v.from - 1, v.to);
     const showBismillah = v.from === 1 && surah.id !== 1 && surah.id !== 9;
-    const arHtml = slice
-      .map((ayah) => {
-        const aNum = ayah[0];
-        const secdeCls = isSecdeAyah(surah.id, aNum) ? " is-secde" : "";
-        return `<span class="mushaf-ayah-span${secdeCls}" data-s="${surah.id}" data-a="${aNum}" data-g="${ayah[7] || 0}">${formatArabicMushaf(getAyahArabicText(ayah), aNum, surah.id, ayah[7] || 0)}</span> `;
-      })
-      .join("");
-    const mealHtml = slice
-      .map((ayah) => {
-        const aNum = ayah[0];
-        const secde = isSecdeAyah(surah.id, aNum);
-        return `
-          <div class="meal-row ${secde ? "is-secde" : ""}">
-            <span class="meal-row-num">${aNum}.</span>
-            <span>${escapeHtml(getAyahMealText(surah.id, ayah))}</span>
-            ${secde ? ` <span class="pill pill-gold" style="margin-left:6px;">🕌 Tilavet Secdesi Ayeti</span>` : ""}
-          </div>
-        `;
-      })
-      .join("");
+    const arBlock = m.mushaf
+      ? (() => {
+          const arHtml = slice
+            .map((ayah) => {
+              const aNum = ayah[0];
+              const secdeCls = isSecdeAyah(surah.id, aNum) ? " is-secde" : "";
+              return `<span class="mushaf-ayah-span${secdeCls}" data-s="${surah.id}" data-a="${aNum}" data-g="${ayah[7] || 0}">${formatArabicMushaf(getAyahArabicText(ayah), aNum, surah.id, ayah[7] || 0)}</span> `;
+            })
+            .join("");
+          return `
+            <div class="mushaf-page-frame vahiy-mushaf-frame">
+              ${showBismillah ? `<div class="mushaf-bismillah">بِسْمِ <span class="lafzatullah">اللَّهِ</span> الرَّحْمَٰنِ الرَّحِيمِ</div>` : ""}
+              <div class="mushaf-text-flow" dir="rtl">${arHtml}</div>
+            </div>
+          `;
+        })()
+      : "";
+    const mealBlock = m.meal
+      ? (() => {
+          const mealHtml = slice
+            .map((ayah) => {
+              const aNum = ayah[0];
+              const secde = isSecdeAyah(surah.id, aNum);
+              return `
+                <div class="meal-row ${secde ? "is-secde" : ""}">
+                  <span class="meal-row-num">${aNum}.</span>
+                  <span>${escapeHtml(getAyahMealText(surah.id, ayah))}</span>
+                  ${secde ? ` <span class="pill pill-gold" style="margin-left:6px;">🕌 Tilavet Secdesi Ayeti</span>` : ""}
+                </div>
+              `;
+            })
+            .join("");
+          return `
+            <div class="vahiy-inline-meal-head">📜 Türkçe Meal (${ayahCount} Ayet)</div>
+            <div class="meal-book-body vahiy-inline-meal">${mealHtml}</div>
+          `;
+        })()
+      : "";
 
     return `
       <div class="vahiy-inline-detail" data-vno="${v.no}">
-        <div class="vahiy-inline-bar" style="justify-content:flex-end;">
-          <button class="btn btn-soft vahiy-collapse-btn" type="button" data-vno="${v.no}">▲ Küçült</button>
-        </div>
-        <div class="mushaf-page-frame vahiy-mushaf-frame">
-          ${showBismillah ? `<div class="mushaf-bismillah">بِسْمِ <span class="lafzatullah">اللَّهِ</span> الرَّحْمَٰنِ الرَّحِيمِ</div>` : ""}
-          <div class="mushaf-text-flow" dir="rtl">${arHtml}</div>
-        </div>
-        <div class="vahiy-inline-meal-head">📖 Türkçe Meal (${ayahCount} Ayet)</div>
-        <div class="meal-book-body vahiy-inline-meal">${mealHtml}</div>
+        ${arBlock}
+        ${mealBlock}
         <div class="vahiy-inline-footer">
-          <button class="btn btn-outline vahiy-collapse-btn" type="button" data-vno="${v.no}">▲ Küçült ve Aşağı Devam Et</button>
+          <button class="btn btn-outline vahiy-collapse-btn" type="button" data-vno="${v.no}">▲ Kapat ve Aşağı Devam Et</button>
         </div>
       </div>
     `;
+  }
+
+  function applyVahiyCardState(card, v, surah, mode) {
+    const existing = card.querySelector(".vahiy-inline-detail");
+    if (existing) existing.remove();
+    const isAnyOpen = Boolean(mode.mushaf || mode.meal);
+    if (isAnyOpen) {
+      expandedVahiyModes.set(v.no, { mushaf: Boolean(mode.mushaf), meal: Boolean(mode.meal) });
+      card.insertAdjacentHTML("beforeend", buildVahiyInlineHtml(v, surah, mode));
+      card.classList.add("is-expanded");
+      bindVahiyInlineEvents(card);
+    } else {
+      expandedVahiyModes.delete(v.no);
+      card.classList.remove("is-expanded");
+    }
+    const mBtn = card.querySelector('.btn-vahiy-mode[data-mode="mushaf"]');
+    const lBtn = card.querySelector('.btn-vahiy-mode[data-mode="meal"]');
+    if (mBtn) {
+      mBtn.classList.toggle("active", Boolean(mode.mushaf));
+      mBtn.textContent = mode.mushaf ? "📗 Mushafı Kapat" : "📗 Mushaf Oku";
+    }
+    if (lBtn) {
+      lBtn.classList.toggle("active", Boolean(mode.meal));
+      lBtn.textContent = mode.meal ? "📜 Meali Kapat" : "📜 Meal Oku";
+    }
+  }
+
+  function toggleVahiyMode(card, which) {
+    if (!card) return;
+    const vNo = Number(card.dataset.vno);
+    const v = VAHIY.find((x) => x.no === vNo);
+    if (!v) return;
+    const surah = surahById.get(v.surah);
+    if (!surah) return;
+    const cur = getVahiyMode(vNo);
+    const next = { mushaf: cur.mushaf, meal: cur.meal };
+    if (which === "mushaf") next.mushaf = !cur.mushaf;
+    else if (which === "meal") next.meal = !cur.meal;
+    applyVahiyCardState(card, v, surah, next);
   }
 
   function toggleVahiyCard(card, forceOpen = false) {
@@ -1513,22 +1598,12 @@
     if (!v) return;
     const surah = surahById.get(v.surah);
     if (!surah) return;
-
-    const existing = card.querySelector(".vahiy-inline-detail");
-    const btnToggle = card.querySelector(".vahiy-expand-indicator");
-    if (existing && !forceOpen) {
-      existing.remove();
-      expandedVahiyNos.delete(vNo);
-      card.classList.remove("is-expanded");
-      if (btnToggle) btnToggle.textContent = "▾ Ayetleri Aç";
-      return;
-    }
-    if (!existing) {
-      card.insertAdjacentHTML("beforeend", buildVahiyInlineHtml(v, surah));
-      expandedVahiyNos.add(vNo);
-      card.classList.add("is-expanded");
-      if (btnToggle) btnToggle.textContent = "▲ Küçült";
-      bindVahiyInlineEvents(card);
+    const cur = getVahiyMode(vNo);
+    const isAnyOpen = cur.mushaf || cur.meal;
+    if (isAnyOpen && !forceOpen) {
+      applyVahiyCardState(card, v, surah, { mushaf: false, meal: false });
+    } else {
+      applyVahiyCardState(card, v, surah, { mushaf: true, meal: true });
     }
   }
 
@@ -1580,7 +1655,8 @@
         const isMedeni = v.donem === "Medeni";
         const ayahRange = v.from === v.to ? `${v.from}. Ayet` : `${v.from}–${v.to}. Ayetler`;
         const hasRibbon = savedNo === v.no;
-        const isOpen = expandedVahiyNos.has(v.no);
+        const mode = getVahiyMode(v.no);
+        const isOpen = Boolean(mode.mushaf || mode.meal);
         return `
         <article class="timeline-card ${isMedeni ? "medeni" : ""} ${hasRibbon ? "has-ribbon" : ""} ${isOpen ? "is-expanded" : ""}" data-vno="${v.no}" data-label="${escapeHtml(s.name)} ${ayahRange}">
           <div class="timeline-card-summary">
@@ -1594,7 +1670,6 @@
                 <span class="pill ${isMedeni ? "pill-gold" : "pill-emerald"}">
                   ${v.donem} • ${(v.to - v.from) + 1} Ayet
                 </span>
-                <span class="vahiy-expand-indicator">${isOpen ? "▲ Küçült" : "▾ Ayetleri Aç"}</span>
               </div>
             </div>
             <div class="vahiy-meta-row">
@@ -1602,20 +1677,24 @@
             </div>
             <p class="timeline-desc">${escapeHtml(v.eklenmeNotu)}</p>
             <div class="vahiy-source-mini"><strong>Kaynak:</strong> ${escapeHtml(v.kaynak)}</div>
+            <div class="vahiy-mode-actions">
+              <button class="btn-vahiy-mode ${mode.mushaf ? "active" : ""}" type="button" data-mode="mushaf">${mode.mushaf ? "📗 Mushafı Kapat" : "📗 Mushaf Oku"}</button>
+              <button class="btn-vahiy-mode ${mode.meal ? "active" : ""}" type="button" data-mode="meal">${mode.meal ? "📜 Meali Kapat" : "📜 Meal Oku"}</button>
+            </div>
           </div>
-          ${isOpen ? buildVahiyInlineHtml(v, s) : ""}
+          ${isOpen ? buildVahiyInlineHtml(v, s, mode) : ""}
         </article>
       `;
       })
       .join("");
 
     list.querySelectorAll(".timeline-card").forEach((card) => {
-      const summary = card.querySelector(".timeline-card-summary");
-      if (summary) {
-        summary.addEventListener("click", () => {
-          toggleVahiyCard(card);
+      card.querySelectorAll(".btn-vahiy-mode").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleVahiyMode(card, btn.dataset.mode);
         });
-      }
+      });
       if (card.classList.contains("is-expanded")) {
         bindVahiyInlineEvents(card);
       }
@@ -2032,6 +2111,14 @@
           ? `<div class="siyer-beyit-box"><div class="siyer-beyit-lines">“${escapeHtml(ev.beyit.dize1)}<br>${escapeHtml(ev.beyit.dize2)}”</div><div class="siyer-beyit-meta">— ${escapeHtml(ev.beyit.sair || "")}${ev.beyit.anlam ? ` • ${escapeHtml(ev.beyit.anlam)}` : ""}</div></div>`
           : "";
 
+        const detayEkHtml = ev.detayEk
+          ? `<div class="siyer-deep-box"><strong>📜 Tarihî Arka Plan &amp; Derinlik:</strong>${escapeHtml(ev.detayEk)}</div>`
+          : "";
+
+        const hikmetHtml = ev.hikmet
+          ? `<div class="siyer-hikmet-box"><strong>🌿 Bu Bölümden Alınacak Ders &amp; Hikmet:</strong>${escapeHtml(ev.hikmet)}</div>`
+          : "";
+
         return `
         <article class="story-card ${hasRibbon ? "has-ribbon" : ""}" data-sno="${ev.no}" data-label="${escapeHtml(ev.baslik)}">
           <div class="story-cover">
@@ -2052,6 +2139,8 @@
             ${ozetHtml}
             ${onemHtml}
             ${renderParagraphs(ev.anlatim)}
+            ${detayEkHtml}
+            ${hikmetHtml}
             ${beyitHtml}
             ${linkedHtml}
             ${renderSourcesBox(ev.kaynaklar, kisilerHtml, `Kaynakça ve Öne Çıkan Şahsiyetler (${(ev.kaynaklar || []).length})`)}
@@ -2338,6 +2427,7 @@
   }
 
   function openCinemaStory(st) {
+    if (PLAY_SAFE_MODE) return;
     stopCurrentAudio();
     stopCinemaMedia();
     const surah = surahById.get(st.surah);
@@ -4291,6 +4381,74 @@
       }
     });
 
+    const btnBottomMore = document.getElementById("btnBottomMore");
+    const btnDesktopMore = document.getElementById("btnDesktopMore");
+    const moreModal = document.getElementById("moreModal");
+    const btnCloseMoreModal = document.getElementById("btnCloseMoreModal");
+    const openMoreModal = () => {
+      if (!moreModal) return;
+      if (btnBottomMore) {
+        document.querySelectorAll(".bnav-btn").forEach((b) => b.classList.remove("active"));
+        btnBottomMore.classList.add("active");
+      }
+      if (PLAY_SAFE_MODE) {
+        const body = moreModal.querySelector(".more-modal-body");
+        if (body && !body.dataset.safeApplied) {
+          body.dataset.safeApplied = "1";
+          body.innerHTML = `
+            <details class="more-section" open>
+              <summary>📖 Kullanım Kılavuzu &amp; İpuçları</summary>
+              <div class="more-content">
+                <p>• <strong>Mushaf Sayfa Çevirme:</strong> Gerçek Kur'an-ı Kerim düzeninde parmağınızı <em>soldan sağa</em> kaydırarak sonraki sayfaya, <em>sağdan sola</em> kaydırarak önceki sayfaya geçebilirsiniz.</p>
+                <p>• <strong>Yer İşareti (🔖):</strong> Üst sabit çubuktaki 🔖 butonuna tek dokunarak ekrandaki ilk ayete ayraç koyabilir veya sürükleyip istediğiniz ayete bırakabilirsiniz. Kaldırmak için 🔖 işaretine basılı tutun.</p>
+                <p>• <strong>Tam Ekran Okuma (⛶):</strong> Mushaf ve Sadece Meal'de sağ üstteki <code>⛶</code> ikonuyla tam ekrana geçebilirsiniz.</p>
+                <p>• <strong>14 Tilavet Secdesi:</strong> Diyanet/Hanefî Mushafı'ndaki 14 secde ayeti <code>🕌 SECDE</code> rozetiyle işaretlidir.</p>
+                <p>• <strong>İniş Sırası &amp; Siyer Atlası:</strong> 123 vahiy adımı ve 60 bölümlük haritalı Siyer Atlası tamamen çevrimdışı çalışır.</p>
+                <p>• <strong>iPhone / iPad'e Uygulama Olarak Ekleme:</strong> Safari'de alt ortadaki <em>Paylaş</em> (⬆️) düğmesine basıp <em>"Ana Ekrana Ekle"</em> seçeneğini seçerseniz tam ekran ve internetsiz çalışan bir iOS uygulaması olarak telefonunuza eklenir.</p>
+              </div>
+            </details>
+            <details class="more-section">
+              <summary>🔒 Gizlilik Politikası</summary>
+              <div class="more-content">
+                <p><strong>Kur'an Rehberi</strong> uygulaması kullanıcılarından hiçbir kişisel veri (ad, e-posta, telefon, konum, cihaz kimliği veya kullanım analitiği) toplamaz, saklamaz ve üçüncü taraflarla paylaşmaz.</p>
+                <p>• <strong>%100 Çevrimdışı:</strong> Tüm içerik cihaz içinde yer alır; internet bağlantısı, reklam ağı veya takip çerezi kullanılmaz.</p>
+                <p>• <strong>Yerel Depolama:</strong> Kaldığınız sayfa, yer işaretleri ve tema tercihi yalnızca kendi cihazınızda saklanır.</p>
+              </div>
+            </details>
+            <details class="more-section">
+              <summary>⚖️ Kaynaklar &amp; Açık Lisanslar</summary>
+              <div class="more-content">
+                <p>• <strong>Kur'an-ı Kerim Arapça Metni:</strong> <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> — <em>Creative Commons Attribution 3.0 (CC BY 3.0)</em>.</p>
+                <p>• <strong>Yazı Tipleri:</strong> <em>Scheherazade New</em> (SIL International) ve <em>Amiri Quran</em> türevi yerel Bilgisayar Hattı — <em>SIL Open Font License (OFL) 1.1</em>.</p>
+                <p>• <strong>Türkçe Meal:</strong> Elmalılı Muhammed Hamdi Yazır Meali (kamu malı).</p>
+                <p>• <strong>Esbâb-ı Nüzûl, Hadis &amp; Siyer Kaynakları:</strong> Sahîh-i Buhârî, Sahîh-i Müslim, Riyâzü's-Sâlihîn, Vâhidî, Süyûtî (<em>el-İtkân</em>), İbn Hişâm, İbn Sa'd ve TDV İslâm Ansiklopedisi.</p>
+              </div>
+            </details>
+            <details class="more-section">
+              <summary>ℹ️ Uygulama Hakkında</summary>
+              <div class="more-content">
+                <p><strong>Kur'an Rehberi</strong>, Kur'an-ı Kerim'i kolay hatla okumak, Türkçe mealiyle anlamak, 123 vahiy adımıyla iniş sırasını, 140 sahîh iniş hikayesini ve 60 bölümlük Siyer Atlası'nı sade ve %100 çevrimdışı arayüzle sunan ücretsiz, reklamsız bir eğitim/ibadet rehberidir.</p>
+                <p><strong>Sürüm:</strong> v2.0.0 (Play Store Release)</p>
+              </div>
+            </details>`;
+        }
+      }
+      moreModal.classList.remove("hidden");
+    };
+    const closeMoreModal = () => {
+      if (moreModal) moreModal.classList.add("hidden");
+      switchTab("anasayfa");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    if (btnBottomMore) btnBottomMore.addEventListener("click", openMoreModal);
+    if (btnDesktopMore) btnDesktopMore.addEventListener("click", openMoreModal);
+    if (btnCloseMoreModal) btnCloseMoreModal.addEventListener("click", closeMoreModal);
+    if (moreModal) {
+      moreModal.addEventListener("click", (e) => {
+        if (e.target === moreModal) closeMoreModal();
+      });
+    }
+
     // Tam Ekran Okuma Modu (Mushaf ve Meal)
     const btnMushafFs = document.getElementById("btnMushafFullscreen");
     const btnMealFs = document.getElementById("btnMealFullscreen");
@@ -4544,6 +4702,7 @@
   }
 
   function speakMealRowEl(rowEl) {
+    if (PLAY_SAFE_MODE) return;
     if (!rowEl) { stopMealTts(); return; }
     // Sesli meal yalnızca Mushaf Sıralı modunda çalışır
     if (state.mealOrder === "nuzul") return;
@@ -4739,6 +4898,13 @@
       exitReadingFullscreen();
       return true;
     }
+    const moreM = document.getElementById("moreModal");
+    if (moreM && !moreM.classList.contains("hidden")) {
+      moreM.classList.add("hidden");
+      switchTab("anasayfa");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return true;
+    }
     const mapModal = document.getElementById("siyerMapModal");
     if (mapModal && !mapModal.classList.contains("hidden")) {
       closeSiyerMapModal();
@@ -4769,6 +4935,13 @@
     }
     return false;
   };
+
+  // Çevrimdışı PWA Service Worker kaydı (yalnızca https veya localhost üzerinde)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 
   init();
 })();

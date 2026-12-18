@@ -1,10 +1,26 @@
 {
-  "name": "Kur'an Rehberi — Meal, İniş Sırası ve Günlük Öğrenme",
+  "name": "Kur'an Rehberi — Mushaf, Meal, İniş Sırası ve Siyer Atlası",
   "short_name": "Kur'an Rehberi",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF6EE",
+  "orientation": "portrait-primary",
+  "background_color": "#0F4C3A",
   "theme_color": "#0F4C3A",
   "lang": "tr",
-  "description": "Tamamen çevrimdışı Kur'an-ı Kerim meali, iniş sırası (Nüzul), Esbab-ı Nüzul hikayeleri ve günlük öğrenme rehberi."
+  "description": "604 sayfa kolay hat Mushaf, Elmalılı Türkçe Meali, 123 vahiy adımı, 140 iniş hikayesi, 60 bölümlük haritalı Siyer Atlası ve Günün Takvim Yaprağı — %100 çevrimdışı ve reklamsız.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "play-store-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -5,9 +5,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0F4C3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kur'an Rehberi" />
   <meta name="description"
-    content="Tüm ayetler, Türkçe meal, iniş sırası (Nüzul), Esbab-ı Nüzul hikayeleri ve günlük öğrenme rehberi — tamamen çevrimdışı." />
-  <title>Kur'an Rehberi — Meal, İniş Sırası ve Günlük Öğrenme</title>
+    content="604 sayfa kolay hat Mushaf, Türkçe meal, iniş sırası (Nüzul), 140 iniş hikayesi, 60 bölümlük haritalı Siyer Atlası ve Günün Takvim Yaprağı — %100 çevrimdışı." />
+  <title>Kur'an Rehberi — Mushaf, Meal, İniş Sırası ve Siyer Atlası</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -49,6 +55,7 @@
         <button class="nav-tab" data-tab="inis" type="button">İniş Sırası</button>
         <button class="nav-tab" data-tab="hikayeler" type="button">İniş Hikayeleri</button>
         <button class="nav-tab" data-tab="siyer" type="button">Siyer Atlası</button>
+        <button class="nav-tab" id="btnDesktopMore" type="button">⋯ Daha Fazla</button>
       </nav>
 
       <!-- Her Sayfada Aşağı Kaydırdıkça Üstte Sabit Kalan Yer İşareti & Seslendir Çubuğu -->
@@ -99,6 +106,9 @@
 
           <!-- 4. Günün Sahîh Hadisi -->
           <article class="home-card home-hadith-card" id="homeHadithCard"></article>
+
+          <!-- 4.5 Günün Takvim Yaprağı (Arka Yüz Yazısı) -->
+          <article class="home-card home-takvim-card" id="homeTakvimCard"></article>
 
           <!-- 5. Günün Esmâü'l-Hüsnâ'sı & Kur'an Duası -->
           <div class="home-two-col">
@@ -180,7 +190,6 @@
           </button>
           <div class="mushaf-compact-actions">
             <button class="icon-btn-sm" id="btnMealFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
-            <button class="icon-btn-sm" id="btnMealNightQuick" type="button" title="Gece / Gündüz Modu">🌙</button>
             <button class="icon-btn-sm" id="btnMealFihristQuick" type="button" title="Sure Seç">📑</button>
           </div>
         </div>
@@ -438,6 +447,10 @@
         <span class="bnav-ico">🗺</span>
         <span>Siyer</span>
       </button>
+      <button class="bnav-btn" id="btnBottomMore" type="button" aria-label="Daha Fazla">
+        <span class="bnav-ico">⋯</span>
+        <span>Daha Fazla</span>
+      </button>
     </nav>
   </div>
 
@@ -527,6 +540,60 @@
     <div class="sfs-bubble hidden" id="sfsBubble">#1</div>
   </div>
 
+  <!-- Daha Fazla: Kullanım Kılavuzu, Gizlilik Politikası, Kaynaklar & Lisanslar Modalı -->
+  <div class="modal-backdrop hidden" id="moreModal" role="dialog" aria-modal="true" aria-labelledby="moreModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-gold">Kur'an Rehberi • v2.0.0</span>
+          <h3 id="moreModalTitle">Daha Fazla — Rehber, Gizlilik &amp; Lisanslar</h3>
+        </div>
+        <button class="icon-btn" id="btnCloseMoreModal" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body more-modal-body">
+        <details class="more-section" open>
+          <summary>📖 Kullanım Kılavuzu &amp; İpuçları</summary>
+          <div class="more-content">
+            <p>• <strong>Mushaf Sayfa Çevirme:</strong> Gerçek Kur'an-ı Kerim düzeninde parmağınızı <em>soldan sağa</em> kaydırarak sonraki sayfaya, <em>sağdan sola</em> kaydırarak önceki sayfaya geçebilirsiniz.</p>
+            <p>• <strong>Yer İşareti (🔖):</strong> Üst sabit çubuktaki 🔖 butonuna tek dokunarak ekrandaki ilk ayete ayraç koyabilir veya parmağınızla sürükleyip istediğiniz ayetin başına bırakabilirsiniz. Kaldırmak için ayetin yanındaki 🔖 işaretine basılı tutun.</p>
+            <p>• <strong>Tam Ekran Okuma (⛶):</strong> Mushaf ve Sadece Meal'de sağ üstteki <code>⛶</code> ikonuyla dikkat dağıtan menüleri gizleyip tam ekranda okuyabilirsiniz.</p>
+            <p>• <strong>14 Tilavet Secdesi:</strong> Diyanet/Hanefî Mushafı'ndaki 14 secde ayeti hem metin içinde <code>🕌 SECDE</code> rozetiyle işaretlidir hem de Mushaf araçlarından tek tıkla ulaşılabilir.</p>
+            <p>• <strong>İniş Sırası &amp; Siyer Atlası:</strong> 123 vahiy adımında kartlara dokunarak Arapça + meali yerinde açıp kapatabilir; 60 bölümlük Siyer Atlası'nda her olayın içindeki <em>Haritada Gör</em> butonuyla Hicaz/Şam/Habeşistan haritasını yakınlaştırarak inceleyebilirsiniz.</p>
+          </div>
+        </details>
+
+        <details class="more-section">
+          <summary>🔒 Gizlilik Politikası</summary>
+          <div class="more-content">
+            <p><strong>Kur'an Rehberi</strong> uygulaması kullanıcılarından hiçbir kişisel veri (ad, e-posta, telefon numarası, konum, cihaz kimliği veya kullanım analitiği) toplamaz, saklamaz ve üçüncü taraflarla paylaşmaz.</p>
+            <p>• <strong>Yerel Depolama:</strong> Kaldığınız sayfa, yer işaretleri, tema (gece/gündüz) ve okuma ayarları yalnızca kendi cihazınızda (<code>localStorage</code>) saklanır.</p>
+            <p>• <strong>İnternet Kullanımı:</strong> Uygulama çevrimdışı okuma için tasarlanmıştır. İnternet bağlantısı yalnızca sesli özelliklerin açık olduğu sürümlerde tilavet/meal ses akışı için kullanılır.</p>
+            <p>• <strong>Reklam ve Takip:</strong> Uygulama içinde reklam ağı, izleme çerezi veya üçüncü parti analiz aracı bulunmaz.</p>
+          </div>
+        </details>
+
+        <details class="more-section">
+          <summary>⚖️ Kaynaklar &amp; Açık Lisanslar</summary>
+          <div class="more-content">
+            <p>• <strong>Kur'an-ı Kerim Arapça Metni:</strong> <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> — <em>Creative Commons Attribution 3.0 (CC BY 3.0)</em>. 114 sure, 6.236 ayet aslına sadık kalınarak sunulmaktadır.</p>
+            <p>• <strong>Yazı Tipleri (Fontlar):</strong> <em>Scheherazade New</em> (SIL International) ve <em>Amiri Quran</em> türevi yerel Bilgisayar Hattı — <em>SIL Open Font License (OFL) 1.1</em>.</p>
+            <p>• <strong>Türkçe Mealler:</strong> Elmalılı Muhammed Hamdi Yazır Meali (kamu malı), Türkiye Diyanet Vakfı (TDV) Meali ve Prof. Dr. Suat Yıldırım Meali.</p>
+            <p>• <strong>Sesli Tilavet:</strong> Hafız Mahmûd Halîl el-Husarî (<a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a> &amp; <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>).</p>
+            <p>• <strong>Esbâb-ı Nüzûl, Hadis &amp; Siyer Kaynakları:</strong> Sahîh-i Buhârî, Sahîh-i Müslim, Riyâzü's-Sâlihîn, Vâhidî (<em>Esbâbü'n-Nüzûl</em>), Süyûtî (<em>el-İtkân</em>), İbn Hişâm (<em>es-Sîre</em>), İbn Sa'd (<em>et-Tabakât</em>) ve TDV İslâm Ansiklopedisi.</p>
+          </div>
+        </details>
+
+        <details class="more-section">
+          <summary>ℹ️ Uygulama Hakkında</summary>
+          <div class="more-content">
+            <p><strong>Kur'an Rehberi</strong>, Kur'an-ı Kerim'i kolay hatla okumak, Türkçe mealiyle anlamak, 123 vahiy adımıyla iniş sırasını, 140 sahîh iniş hikayesini ve 60 bölümlük Siyer Atlası'nı sade bir arayüzle takip etmek için hazırlanmış ücretsiz ve reklamsız bir eğitim/ibadet rehberidir.</p>
+            <p><strong>Sürüm:</strong> v2.0.0 (Android &amp; Web)</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Bildirimi -->
   <div class="toast hidden" id="toast"></div>
 
@@ -543,7 +610,9 @@
   <script src="data/siyer-atlasi.js"></script>
   <script src="data/siyer-detay.js"></script>
   <script src="data/siyer-ek13.js"></script>
+  <script src="data/siyer-derinlik.js"></script>
   <script src="data/ana-sayfa-veri.js"></script>
+  <script src="data/takvim-yapragi.js"></script>
   <script src="data/hayri-meal-map.js"></script>
   <script src="app.js"></script>
 </body>

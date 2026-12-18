@@ -2878,9 +2878,137 @@ body.script-kolay .ar-word {
   }
 }
 
-/* v1.2.0: Ana Sayfa (Günlük Manevi Karşılama Ekranı) */
+/* v1.7.2: 7 Sekmeli Alt Menü (Daha Fazla eklendi) */
 .bottom-nav {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.bottom-nav .bnav-btn {
+  position: relative;
+  font-size: 0.64rem;
+  padding: 6px 2px 5px;
+  border-radius: 10px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.bottom-nav .bnav-btn.active {
+  background: rgba(15, 76, 58, 0.16);
+  color: #093326;
+  font-weight: 800;
+}
+
+.bottom-nav .bnav-btn.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--emerald);
+}
+
+[data-theme="dark"] .bottom-nav .bnav-btn.active {
+  background: rgba(242, 208, 123, 0.22);
+  color: #FFE08A;
+  font-weight: 800;
+}
+
+[data-theme="dark"] .bottom-nav .bnav-btn.active::before {
+  background: #F2D07B;
+}
+
+.home-hadith-card {
+  border-left: 4px solid var(--emerald);
+}
+
+[data-theme="dark"] .home-hadith-card {
+  border-left-color: var(--gold);
+}
+
+.home-hadith-quote {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 8px 0 10px;
+  color: var(--text);
+}
+
+.home-hadith-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .home-hadith-badge {
+  background: rgba(242, 208, 123, 0.16);
+  color: #F2D07B;
+}
+
+.more-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.more-section {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  padding: 10px 12px;
+}
+
+.more-section summary {
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  color: var(--emerald);
+  list-style: none;
+}
+
+[data-theme="dark"] .more-section summary {
+  color: var(--gold);
+}
+
+.more-content {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.more-content p {
+  margin: 0 0 8px;
+}
+
+.more-content p:last-child {
+  margin-bottom: 0;
+}
+
+.more-content a {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+[data-theme="dark"] .more-content a {
+  color: var(--gold);
+}
+
+/* v1.8.0: Google Play Telifsiz Release Modu (Sıfır Ses, Sıfır Video, Yalnızca Kamu Malı Elmalılı) */
+body.play-safe-mode #btnGlobalAudioToggle,
+body.play-safe-mode #btnFsAudioToggle,
+body.play-safe-mode #mushafAudioTip,
+body.play-safe-mode #btnAudioStop,
+body.play-safe-mode #mealAudioMiniBar,
+body.play-safe-mode #mealSourceSelect,
+body.play-safe-mode .story-play-fab {
+  display: none !important;
 }
 
 .home-stack {
@@ -3820,4 +3948,186 @@ body.reading-fullscreen .meal-book-frame {
 [data-theme="dark"] .meal-mini-inline .mam-btn.mam-play {
   background: var(--gold);
   color: #0E1A15;
+}
+
+/* v2.0.0: Günün Takvim Yaprağı (Arka Yüz Yazısı) */
+.home-takvim-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FAF3E0 100%);
+  border: 1px solid rgba(196, 147, 63, 0.42);
+  border-top: 4px dashed var(--gold);
+  box-shadow: 0 6px 18px rgba(15, 76, 58, 0.07);
+}
+
+[data-theme="dark"] .home-takvim-card {
+  background: linear-gradient(180deg, #17231E 0%, #121B17 100%);
+  border-color: rgba(242, 208, 123, 0.32);
+  border-top: 4px dashed var(--gold);
+}
+
+.takvim-leaf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.takvim-leaf-title {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  line-height: 1.35;
+}
+
+[data-theme="dark"] .takvim-leaf-title {
+  color: var(--gold);
+}
+
+.takvim-leaf-body p {
+  margin: 0 0 8px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.takvim-leaf-body p:last-child {
+  margin-bottom: 0;
+}
+
+.takvim-leaf-soz {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(15, 76, 58, 0.06);
+  border-left: 3px solid var(--gold);
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .takvim-leaf-soz {
+  background: rgba(242, 208, 123, 0.08);
+  color: #E3DAC3;
+}
+
+/* v2.0.0: İniş Sırası Ayrı Mushaf Oku / Meal Oku Butonları */
+.vahiy-mode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.btn-vahiy-mode {
+  flex: 1 1 130px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-vahiy-mode:hover {
+  border-color: var(--emerald);
+}
+
+.btn-vahiy-mode.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #FFFDF8;
+}
+
+[data-theme="dark"] .btn-vahiy-mode.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0E1A15;
+}
+
+/* v2.0.0: Siyer Atlası Derin Tarihî Bağlam & Hikmet Kutusu */
+.siyer-deep-box {
+  margin: 12px 0 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: rgba(15, 76, 58, 0.06);
+  border-left: 3px solid var(--emerald);
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--text);
+}
+
+[data-theme="dark"] .siyer-deep-box {
+  background: rgba(25, 135, 84, 0.12);
+  border-left-color: #52B788;
+}
+
+.siyer-deep-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--emerald-dark);
+  font-size: 0.86rem;
+}
+
+[data-theme="dark"] .siyer-deep-box strong {
+  color: #84D9A8;
+}
+
+.siyer-hikmet-box {
+  margin: 10px 0 12px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: rgba(196, 147, 63, 0.11);
+  border: 1px solid rgba(196, 147, 63, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+[data-theme="dark"] .siyer-hikmet-box {
+  background: rgba(242, 208, 123, 0.09);
+  border-color: rgba(242, 208, 123, 0.32);
+}
+
+.siyer-hikmet-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #8C6115;
+  font-size: 0.86rem;
+}
+
+[data-theme="dark"] .siyer-hikmet-box strong {
+  color: var(--gold);
+}
+
+/* v2.0.0: iPhone / iPad PWA (Standalone) Çentik & Alt Çubuk Güvenli Alan */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .topbar {
+    padding-top: env(safe-area-inset-top);
+  }
+  .bottom-nav {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .fs-top-bar {
+    padding-top: max(6px, env(safe-area-inset-top));
+  }
+  .fs-bottom-bar {
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
 }
