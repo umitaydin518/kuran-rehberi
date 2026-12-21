@@ -73,6 +73,7 @@
           <button class="mam-btn" data-mam="fwd" type="button" title="10 saniye ileri">⏩</button>
           <button class="mam-btn" data-mam="close" type="button" title="Durdur">✕</button>
         </div>
+        <button class="btn-go-saved hidden" id="btnGlobalFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
         <button class="btn-go-saved" id="btnGlobalGoRibbon" type="button">📌 Kaldığım Yere Git</button>
       </div>
     </header>
@@ -129,7 +130,6 @@
             </span>
           </button>
           <div class="mushaf-compact-actions">
-            <button class="icon-btn-sm" id="btnMushafFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
             <button class="icon-btn-sm" id="btnMushafFihristQuick" type="button" title="Sure Fihristi">📑</button>
           </div>
         </div>
@@ -167,7 +167,6 @@
           <div class="mushaf-page-meta hidden">
             <span id="mushafMetaJuz">1. Cüz</span>
           </div>
-          <div class="mushaf-audio-tip" id="mushafAudioTip">👆 Tek tık: Kelime • Basılı tut: Ayeti oku • Tekrar bas: Durdur</div>
           <div class="mushaf-page-body" id="mushafPageBody"></div>
           <div class="mushaf-page-footer">
             <button class="btn btn-primary" id="btnMushafNext" type="button">← Sonraki</button>
@@ -188,7 +187,6 @@
             </span>
           </button>
           <div class="mushaf-compact-actions">
-            <button class="icon-btn-sm" id="btnMealFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
             <button class="icon-btn-sm" id="btnMealFihristQuick" type="button" title="Sure Seç">📑</button>
           </div>
         </div>
@@ -399,7 +397,6 @@
         <div class="surah-banner" id="surahBanner"></div>
 
         <div class="mushaf-page-frame" style="margin-bottom:14px;">
-          <div class="mushaf-audio-tip">👆 Tek tık: Kelime • Basılı tut: Ayetleri peş peşe oku • Tekrar bas: Durdur</div>
           <div class="bismillah-box" id="bismillahBox" style="border:none; background:transparent; margin-bottom:6px; padding:4px;">
             <div class="ar-text" style="text-align:center;">بِسْمِ <span class="lafzatullah">اللَّهِ</span> الرَّحْمَٰنِ الرَّحِيمِ</div>
           </div>
@@ -540,7 +537,7 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <span class="pill pill-gold">Kur'an Rehberi • v2.1.0</span>
+          <span class="pill pill-gold">Kur'an Rehberi • v2.1.2</span>
           <h3 id="moreModalTitle">Daha Fazla — Rehber, Gizlilik &amp; Lisanslar</h3>
         </div>
         <button class="icon-btn" id="btnCloseMoreModal" type="button" aria-label="Kapat">✕</button>
@@ -551,7 +548,8 @@
           <div class="more-content">
             <p>• <strong>Mushaf Sayfa Çevirme:</strong> Gerçek Kur'an-ı Kerim düzeninde parmağınızı <em>soldan sağa</em> kaydırarak sonraki sayfaya, <em>sağdan sola</em> kaydırarak önceki sayfaya geçebilirsiniz.</p>
             <p>• <strong>Yer İşareti (🔖):</strong> Üst sabit çubuktaki 🔖 butonuna tek dokunarak ekrandaki ilk ayete ayraç koyabilir veya parmağınızla sürükleyip istediğiniz ayetin başına bırakabilirsiniz. Kaldırmak için ayetin yanındaki 🔖 işaretine basılı tutun.</p>
-            <p>• <strong>Tam Ekran Okuma (⛶):</strong> Mushaf ve Sadece Meal'de sağ üstteki <code>⛶</code> ikonuyla dikkat dağıtan menüleri gizleyip tam ekranda okuyabilirsiniz.</p>
+            <p>• <strong>Tam Ekran Okuma (⛶):</strong> Mushaf ve Sadece Meal'de üst sabit çubuktaki <code>⛶</code> ikonuyla dikkat dağıtan menüleri gizleyip tam ekranda okuyabilirsiniz.</p>
+            <p>• <strong>Mushaf Sesli Okuma:</strong> Üst çubuktaki <code>🔇 Seslendir</code> düğmesini açtıktan sonra Mushaf'ta bir kelimeye <em>tek dokunarak</em> o kelimeyi, <em>basılı tutarak</em> kaldığınız yerden peş peşe ayetleri dinleyebilirsiniz. Durdurmak için tekrar dokunun.</p>
             <p>• <strong>14 Tilavet Secdesi:</strong> Diyanet/Hanefî Mushafı'ndaki 14 secde ayeti hem metin içinde <code>🕌 SECDE</code> rozetiyle işaretlidir hem de Mushaf araçlarından tek tıkla ulaşılabilir.</p>
             <p>• <strong>İniş Sırası &amp; Siyer Atlası:</strong> 123 vahiy adımında kartlara dokunarak Arapça + meali yerinde açıp kapatabilir; 60 bölümlük Siyer Atlası'nda her olayın içindeki <em>Haritada Gör</em> butonuyla Hicaz/Şam/Habeşistan haritasını yakınlaştırarak inceleyebilirsiniz.</p>
           </div>
@@ -582,7 +580,7 @@
           <summary>ℹ️ Uygulama Hakkında</summary>
           <div class="more-content">
             <p><strong>Kur'an Rehberi</strong>, Kur'an-ı Kerim'i kolay hatla okumak, Türkçe mealiyle anlamak, 123 vahiy adımıyla iniş sırasını, 140 sahîh iniş hikayesini ve 60 bölümlük Siyer Atlası'nı sade bir arayüzle takip etmek için hazırlanmış ücretsiz ve reklamsız bir eğitim/ibadet rehberidir.</p>
-            <p><strong>Sürüm:</strong> v2.1.0 (Android &amp; Web)</p>
+            <p><strong>Sürüm:</strong> v2.1.2 (Android &amp; Web)</p>
           </div>
         </details>
       </div>

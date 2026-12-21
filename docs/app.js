@@ -520,6 +520,10 @@
     const bNight = document.getElementById("btnMushafNight");
     const zoomLbl = document.getElementById("mushafZoomLabel");
     const mealZoomLbl = document.getElementById("mealZoomLabel");
+    const bFsTop = document.getElementById("btnGlobalFullscreen");
+    if (bFsTop) {
+      bFsTop.classList.toggle("hidden", currentTab !== "mushaf" && currentTab !== "meal");
+    }
     const bAudTog = document.getElementById("btnGlobalAudioToggle");
     if (bAS) bAS.classList.toggle("active", Boolean(state.audioSlow));
     if (bNight) {
@@ -910,6 +914,10 @@
     const gBar = document.getElementById("globalRibbonBar");
     if (gBar) {
       gBar.classList.toggle("hidden", tabName === "anasayfa" || tabName === "okuma");
+    }
+    const bFsTop = document.getElementById("btnGlobalFullscreen");
+    if (bFsTop) {
+      bFsTop.classList.toggle("hidden", currentTab !== "mushaf" && currentTab !== "meal");
     }
     const bAudTog = document.getElementById("btnGlobalAudioToggle");
     if (bAudTog) {
@@ -1526,6 +1534,61 @@
     );
   }
 
+  function pickFallbackVahiyImage(v) {
+    const txt = normTR(`${v.yer || ""} ${v.eklenmeNotu || ""}`);
+    if (txt.includes("hira")) return "images/hira.jpg";
+    if (txt.includes("bedir")) return "images/bedir.jpg";
+    if (txt.includes("uhud")) return "images/uhud.jpg";
+    if (txt.includes("hendek") || txt.includes("ahzab")) return "images/hendek-medine.jpg";
+    if (txt.includes("hudeybiye")) return "images/hudeybiye.jpg";
+    if (txt.includes("fetih") || txt.includes("feth")) return "images/mekke-fetih.jpg";
+    if (txt.includes("taif")) return "images/taif-baglari.jpg";
+    if (txt.includes("habes")) return "images/habesistan.jpg";
+    if (txt.includes("kudus") || txt.includes("isra") || txt.includes("mirac")) return "images/isra-kudus.jpg";
+    if (txt.includes("sevr") || txt.includes("hicret")) return "images/sevr-hicret.jpg";
+    if (txt.includes("tebuk")) return "images/tebuk-col.jpg";
+    if (txt.includes("arafat") || txt.includes("veda")) return "images/arafat-veda.jpg";
+    if (txt.includes("safa")) return "images/safa-tepesi.jpg";
+    if (txt.includes("kible")) return "images/kibleteyn.jpg";
+    if (txt.includes("kuba")) return "images/kuba-mescid.jpg";
+    if (txt.includes("ramazan") || txt.includes("oruc") || txt.includes("kadir")) return "images/hilal-oruc.jpg";
+    if (txt.includes("kehf") || txt.includes("magara")) return "images/kehf-magara.jpg";
+    if (txt.includes("yusuf") || txt.includes("misir")) return "images/yusuf-misir.jpg";
+    if (txt.includes("deniz") || txt.includes("gemi") || txt.includes("nuh")) return "images/deniz-firtina.jpg";
+    if (txt.includes("fil")) return "images/fil-vakasi.jpg";
+    return v.donem === "Medeni" ? "images/medine-mescid.jpg" : "images/mekke-kabe.jpg";
+  }
+
+  function buildFallbackStoryForVahiy(v, surah) {
+    const surahNote = (NUZUL.surahStories && NUZUL.surahStories[v.surah]) || null;
+    const fallbackImg = pickFallbackVahiyImage(v);
+    const paras = [];
+    if (v.eklenmeNotu) paras.push(v.eklenmeNotu);
+    if (surahNote && surahNote.context && !(v.eklenmeNotu || "").includes(surahNote.context.slice(0, 25))) {
+      paras.push(surahNote.context);
+    }
+    if (surahNote && surahNote.summary) paras.push(surahNote.summary);
+    if (!paras.length) {
+      paras.push(`${surah.name} Suresi'nin ${v.from}–${v.to}. ayetleri ${v.donem} döneminde, ${v.yer || "Hicaz"}'da nazil olmuştur.`);
+    }
+    return {
+      kronolojiNo: v.no,
+      surah: v.surah,
+      from: v.from,
+      to: v.to,
+      ayetSayisi: (v.to - v.from) + 1,
+      baslik: `${surah.name} Suresi — Nüzûl Ortamı ve Hikayesi`,
+      tarih: v.tarih || "",
+      yas: v.yas || "",
+      yer: v.yer || "",
+      gorsel: fallbackImg,
+      gorseller: [fallbackImg, v.donem === "Medeni" ? "images/medine-mescid.jpg" : "images/mekke-kabe.jpg"],
+      olay: paras,
+      kaynaklar: v.kaynak ? [v.kaynak] : [],
+      audioFile: ""
+    };
+  }
+
   function buildVahiyHikayeHtml(v, surah) {
     const matched = getStoriesForVahiy(v);
     if (matched.length) {
@@ -1544,6 +1607,7 @@
                 </div>
                 <div class="vahiy-hikaye-body">
                   ${renderParagraphs(st.olay)}
+                  ${!PLAY_SAFE_MODE ? `<div style="margin:8px 0;"><button class="btn btn-primary vahiy-story-cinema-btn" type="button" data-kno="${st.kronolojiNo || 0}">🎬 Canlandırma &amp; Sesli Belgesel</button></div>` : ""}
                   ${renderSourcesBox(st.kaynaklar)}
                 </div>
               </div>
@@ -1552,26 +1616,20 @@
         </div>
       `;
     }
-    const surahNote = (NUZUL.surahStories && NUZUL.surahStories[v.surah]) || null;
-    const fallbackImg = v.donem === "Medeni" ? "images/medine-mescid.jpg" : "images/mekke-kabe.jpg";
-    const paras = [];
-    if (v.eklenmeNotu) paras.push(v.eklenmeNotu);
-    if (surahNote && surahNote.context && !v.eklenmeNotu.includes(surahNote.context.slice(0, 25))) {
-      paras.push(surahNote.context);
-    }
-    if (surahNote && surahNote.summary) paras.push(surahNote.summary);
+    const fb = buildFallbackStoryForVahiy(v, surah);
     return `
       <div class="vahiy-inline-hikaye-wrap">
         <div class="vahiy-hikaye-card">
           <div class="vahiy-hikaye-cover">
-            <img src="${fallbackImg}" alt="${escapeHtml(v.yer || surah.name)}" loading="lazy" decoding="async" />
+            <img src="${escapeHtml(fb.gorsel)}" alt="${escapeHtml(fb.yer || surah.name)}" loading="lazy" decoding="async" />
             <div class="vahiy-hikaye-cover-overlay">
-              <strong>✦ ${escapeHtml(surah.name)} Suresi — Nüzûl Ortamı ve Hikayesi</strong>
-              <small>📅 ${escapeHtml(v.tarih || "")} • 🕊 ${escapeHtml(v.yas || "")} • 📍 ${escapeHtml(v.yer || "")}</small>
+              <strong>✦ ${escapeHtml(fb.baslik)}</strong>
+              <small>📅 ${escapeHtml(fb.tarih)} • 🕊 ${escapeHtml(fb.yas)} • 📍 ${escapeHtml(fb.yer)}</small>
             </div>
           </div>
           <div class="vahiy-hikaye-body">
-            ${renderParagraphs(paras)}
+            ${renderParagraphs(fb.olay)}
+            ${!PLAY_SAFE_MODE ? `<div style="margin:8px 0;"><button class="btn btn-primary vahiy-story-cinema-btn" type="button" data-fallback-vno="${v.no}">🎬 Canlandırma &amp; Ayet Tilaveti İzle</button></div>` : ""}
             ${v.kaynak ? `<div class="vahiy-source-mini" style="margin-top:8px;"><strong>Kaynak:</strong> ${escapeHtml(v.kaynak)}</div>` : ""}
           </div>
         </div>
@@ -1709,6 +1767,23 @@
     const detail = card.querySelector(".vahiy-inline-detail");
     if (!detail) return;
     detail.addEventListener("click", (e) => {
+      const cinBtn = e.target.closest(".vahiy-story-cinema-btn");
+      if (cinBtn) {
+        e.stopPropagation();
+        const fbVno = Number(cinBtn.dataset.fallbackVno || 0);
+        if (fbVno) {
+          const vObj = VAHIY.find((x) => x.no === fbVno);
+          const sObj = vObj ? surahById.get(vObj.surah) : null;
+          if (vObj && sObj && typeof openCinemaStory === "function") {
+            openCinemaStory(buildFallbackStoryForVahiy(vObj, sObj));
+          }
+          return;
+        }
+        const kno = Number(cinBtn.dataset.kno || 0);
+        const st = (NUZUL.ayahStories || []).find((x) => x.kronolojiNo === kno);
+        if (st && typeof openCinemaStory === "function") openCinemaStory(st);
+        return;
+      }
       const colBtn = e.target.closest(".vahiy-collapse-btn");
       if (colBtn) {
         e.stopPropagation();
@@ -2554,7 +2629,7 @@
           `${surah ? surah.name : ""} Suresi • ${rangeLabel} (${st.ayetSayisi || 1} Ayet) — ${st.tarih || ""}, ${st.yer || ""}`,
           ...sentences
         ],
-        audioUrl: st.audioFile || `audio/hikaye/h${knoPad}.mp3`,
+        audioUrl: st.audioFile === "" ? "" : (st.audioFile || `audio/hikaye/h${knoPad}.mp3`),
         durationMs: Math.max(12000, sentences.length * 4200)
       }
     ];
@@ -4638,7 +4713,7 @@
               <summary>ℹ️ Uygulama Hakkında</summary>
               <div class="more-content">
                 <p><strong>Kur'an Rehberi</strong>, Kur'an-ı Kerim'i kolay hatla okumak, Türkçe mealiyle anlamak, 123 vahiy adımıyla iniş sırasını, 140 sahîh iniş hikayesini ve 60 bölümlük Siyer Atlası'nı sade ve %100 çevrimdışı arayüzle sunan ücretsiz, reklamsız bir eğitim/ibadet rehberidir.</p>
-                <p><strong>Sürüm:</strong> v2.1.0 (Play Store Release)</p>
+                <p><strong>Sürüm:</strong> v2.1.2 (Play Store Release)</p>
               </div>
             </details>`;
         }
@@ -4659,7 +4734,8 @@
       });
     }
 
-    // Tam Ekran Okuma Modu (Mushaf ve Meal)
+    // Tam Ekran Okuma Modu (Mushaf ve Meal — üst sabit çubuktan tek tıkla)
+    const btnGlobalFs = document.getElementById("btnGlobalFullscreen");
     const btnMushafFs = document.getElementById("btnMushafFullscreen");
     const btnMealFs = document.getElementById("btnMealFullscreen");
     const btnFsExit = document.getElementById("btnFsExit");
@@ -4667,6 +4743,7 @@
     const btnFsNext = document.getElementById("btnFsNext");
     const btnFsGoRibbon = document.getElementById("btnFsGoRibbon");
     const btnFsAudioToggle = document.getElementById("btnFsAudioToggle");
+    if (btnGlobalFs) btnGlobalFs.addEventListener("click", enterReadingFullscreen);
     if (btnMushafFs) btnMushafFs.addEventListener("click", enterReadingFullscreen);
     if (btnMealFs) btnMealFs.addEventListener("click", enterReadingFullscreen);
     if (btnFsExit) btnFsExit.addEventListener("click", exitReadingFullscreen);

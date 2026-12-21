@@ -20,8 +20,8 @@ android {
         applicationId = "com.kuranrehberi.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 47
-        versionName = "2.1.0"
+        versionCode = 49
+        versionName = "2.1.2"
     }
 
     flavorDimensions += "edition"
@@ -33,8 +33,8 @@ android {
         }
         create("personal") {
             dimension = "edition"
-            applicationId = "com.kuranrehberi.test"
-            resValue("string", "app_name", "Kur\\'an Rehberi Test")
+            applicationId = "com.kuranrehberi.admin"
+            resValue("string", "app_name", "Kur\\'an Rehberi Admin")
         }
     }
 
