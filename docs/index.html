@@ -19,6 +19,43 @@
 </head>
 
 <body>
+  <!-- Tek Renkli Çizgi İkon Seti (SVG Sprite — Emoji Yerine) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="ico-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+      <symbol id="ico-book" viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 0 0-2 1 2 2 0 0 0-2-1H3.5A1.5 1.5 0 0 1 2 18.5Z"/><path d="M12 4v17"/></symbol>
+      <symbol id="ico-scroll" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v11a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Z"/><path d="M8 9h7M8 13h7M8 17h4"/></symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+      <symbol id="ico-map" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+      <symbol id="ico-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ico-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+      <symbol id="ico-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 1 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+      <symbol id="ico-vol-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+      <symbol id="ico-vol-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="ico-fullscreen" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+      <symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+      <symbol id="ico-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+      <symbol id="ico-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+      <symbol id="ico-rewind" viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></symbol>
+      <symbol id="ico-forward" viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></symbol>
+      <symbol id="ico-prev" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></symbol>
+      <symbol id="ico-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></symbol>
+      <symbol id="ico-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 16 12 10 15 10 9"/></symbol>
+      <symbol id="ico-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+      <symbol id="ico-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></symbol>
+      <symbol id="ico-feather" viewBox="0 0 24 24"><path d="M20.2 4.8a5.5 5.5 0 0 0-7.8 0L4 13.2V20h6.8l8.4-8.4a5.5 5.5 0 0 0 1-6.8Z"/><path d="M15 9 4 20"/></symbol>
+      <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 5 3.3 8.3 7.5 9.5 4.2-1.2 7.5-4.5 7.5-9.5V6Z"/></symbol>
+      <symbol id="ico-scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M6 7l-2.5 6h5Z M18 7l-2.5 6h5Z M8 21h8"/></symbol>
+      <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="ico-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 19a4.5 4.5 0 0 1 5-4.2"/></symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="ico-spark" viewBox="0 0 24 24"><path d="M12 3 14.3 9.7 21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3Z"/></symbol>
+    </defs>
+  </svg>
   <div class="app-shell">
     <!-- Üst Başlık -->
     <header class="topbar">
@@ -27,7 +64,7 @@
           <span class="brand-emblem" aria-hidden="true">۞</span>
           <span class="brand-text">
             <strong>Kur'an Rehberi</strong>
-            <small>Meal • İniş Sırası • Hikayeler</small>
+            <small>Mushaf · Meal · İniş · Siyer</small>
           </span>
         </button>
         <div class="topbar-actions">
@@ -50,31 +87,32 @@
       <!-- Masaüstü Üst Sekmeler (Ana Sayfa + 5 Ana Bölüm) -->
       <nav class="desktop-nav" aria-label="Ana menü">
         <button class="nav-tab active" data-tab="anasayfa" type="button">Ana Sayfa</button>
-        <button class="nav-tab" data-tab="mushaf" type="button">Mushaf (Kur'an)</button>
-        <button class="nav-tab" data-tab="meal" type="button">Sadece Meal</button>
+        <button class="nav-tab" data-tab="mushaf" type="button">Mushaf</button>
+        <button class="nav-tab" data-tab="meal" type="button">Meal</button>
         <button class="nav-tab" data-tab="inis" type="button">İniş Sırası</button>
-        <button class="nav-tab" data-tab="siyer" type="button">Siyer Atlası</button>
-        <button class="nav-tab" id="btnDesktopMore" type="button">⋯ Daha Fazla</button>
+        <button class="nav-tab" data-tab="siyer" type="button">Siyer</button>
+        <button class="nav-tab" id="btnDesktopMore" type="button">Daha Fazla</button>
       </nav>
 
       <!-- Her Sayfada Aşağı Kaydırdıkça Üstte Sabit Kalan Yer İşareti & Seslendir Çubuğu -->
       <div class="global-ribbon-bar hidden" id="globalRibbonBar">
         <button class="ribbon-drag-pill" id="globalRibbonHandle" type="button" title="Tutup istediğin satıra sürükle veya tıkla">
-          🔖 <span class="ribbon-pill-txt">Yer İşareti</span>
+          <svg class="ui-ico" aria-hidden="true"><use href="#ico-bookmark"></use></svg>
+          <span class="ribbon-pill-txt">Yer İşareti</span>
         </button>
         <button class="btn-audio-toggle" id="btnGlobalAudioToggle" type="button" title="Kelime/Ayet seslendirmeyi aç veya kapat">
-          🔇 Seslendir
+          <svg class="ui-ico" aria-hidden="true"><use href="#ico-vol-off"></use></svg> Ses
         </button>
         <span class="global-pos-pill hidden" id="globalPosPill" title="Bulunduğun sure ve sayfa"></span>
         <div class="meal-mini-inline hidden" id="mealAudioMiniBar">
           <span class="mam-time" id="mamTime">0:00</span>
-          <button class="mam-btn" data-mam="back" type="button" title="10 saniye geri">⏪</button>
-          <button class="mam-btn mam-play" data-mam="pp" id="btnMamPlayPause" type="button" title="Duraklat / Devam">⏸</button>
-          <button class="mam-btn" data-mam="fwd" type="button" title="10 saniye ileri">⏩</button>
-          <button class="mam-btn" data-mam="close" type="button" title="Durdur">✕</button>
+          <button class="mam-btn" data-mam="back" type="button" title="10 saniye geri"><svg class="ui-ico" aria-hidden="true"><use href="#ico-rewind"></use></svg></button>
+          <button class="mam-btn mam-play" data-mam="pp" id="btnMamPlayPause" type="button" title="Duraklat / Devam"><svg class="ui-ico" aria-hidden="true"><use href="#ico-pause"></use></svg></button>
+          <button class="mam-btn" data-mam="fwd" type="button" title="10 saniye ileri"><svg class="ui-ico" aria-hidden="true"><use href="#ico-forward"></use></svg></button>
+          <button class="mam-btn" data-mam="close" type="button" title="Durdur"><svg class="ui-ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
         </div>
-        <button class="btn-go-saved hidden" id="btnGlobalFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku">⛶</button>
-        <button class="btn-go-saved" id="btnGlobalGoRibbon" type="button">📌 Kaldığım Yere Git</button>
+        <button class="btn-go-saved hidden" id="btnGlobalFullscreen" type="button" title="Tam Ekran Oku" aria-label="Tam Ekran Oku"><svg class="ui-ico" aria-hidden="true"><use href="#ico-fullscreen"></use></svg></button>
+        <button class="btn-go-saved" id="btnGlobalGoRibbon" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-pin"></use></svg> Kaldığım Yer</button>
       </div>
     </header>
 
@@ -88,13 +126,14 @@
             <div class="home-hero-top">
               <div>
                 <div class="home-greeting" id="homeGreeting">Hayırlı Günler</div>
-                <div class="home-sub-greeting">Kur'an, Hadis ve Siyer ile güne huzurlu bir başlangıç</div>
+                <div class="home-sub-greeting">Günün ayeti, hadisi ve takvim yaprağı</div>
               </div>
               <span class="home-emblem" aria-hidden="true">۞</span>
             </div>
             <div class="home-dates-row">
-              <span class="home-date-pill" id="homeMiladiDate">📅 —</span>
-              <span class="home-date-pill home-date-hijri" id="homeHicriDate">🌙 —</span>
+              <span class="home-date-pill" id="homeMiladiDate">—</span>
+              <span class="home-date-sep" aria-hidden="true">·</span>
+              <span class="home-date-pill home-date-hijri" id="homeHicriDate">—</span>
             </div>
           </div>
 
@@ -130,15 +169,15 @@
             </span>
           </button>
           <div class="mushaf-compact-actions">
-            <button class="icon-btn-sm" id="btnMushafFihristQuick" type="button" title="Sure Fihristi">📑</button>
+            <button class="icon-btn-sm" id="btnMushafFihristQuick" type="button" title="Sure Fihristi" aria-label="Sure Fihristi"><svg class="ui-ico" aria-hidden="true"><use href="#ico-list"></use></svg></button>
           </div>
         </div>
 
         <div class="mushaf-toolbar hidden" id="mushafToolbar">
           <div class="mushaf-bar-row">
-            <button class="btn btn-primary" id="btnMushafBookmark" type="button">🔖 Kaldığım Yeri Kaydet</button>
+            <button class="btn btn-primary" id="btnMushafBookmark" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bookmark"></use></svg> Kaldığım Yeri Kaydet</button>
             <button class="btn btn-outline" id="btnMushafGoBookmark" type="button">Kaldığım Sayfaya Git</button>
-            <button class="btn btn-soft" id="btnMushafFihrist" type="button">📑 Sure Fihristi</button>
+            <button class="btn btn-soft" id="btnMushafFihrist" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-list"></use></svg> Sure Fihristi</button>
           </div>
 
           <div class="mushaf-bar-row">
@@ -152,7 +191,7 @@
               <select id="mushafJuzSelect" class="mini-select"></select>
             </div>
             <div class="mushaf-jump-group">
-              <button class="icon-btn-sm hidden" id="btnAudioStop" type="button" title="Tilaveti durdur">⏹ Durdur</button>
+              <button class="icon-btn-sm hidden" id="btnAudioStop" type="button" title="Tilaveti durdur"><svg class="ui-ico" aria-hidden="true"><use href="#ico-stop"></use></svg> Durdur</button>
             </div>
           </div>
 
@@ -187,30 +226,30 @@
             </span>
           </button>
           <div class="mushaf-compact-actions">
-            <button class="icon-btn-sm" id="btnMealFihristQuick" type="button" title="Sure Seç">📑</button>
+            <button class="icon-btn-sm" id="btnMealFihristQuick" type="button" title="Sure Seç" aria-label="Sure Seç"><svg class="ui-ico" aria-hidden="true"><use href="#ico-list"></use></svg></button>
           </div>
         </div>
 
         <div class="mushaf-toolbar hidden" id="mealToolbar">
           <div class="mushaf-bar-row">
-            <button class="btn btn-primary" id="btnMealBookmark" type="button">🔖 Kaldığım Sureyi Kaydet</button>
+            <button class="btn btn-primary" id="btnMealBookmark" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bookmark"></use></svg> Kaldığım Sureyi Kaydet</button>
             <button class="btn btn-outline" id="btnMealGoBookmark" type="button">Kaldığım Yere Git</button>
             <div class="mushaf-jump-group">
               <label for="mealSurahSelect">Sure:</label>
               <select id="mealSurahSelect" class="mini-select"></select>
             </div>
             <div class="font-controls" title="Yazıyı Büyüt / Küçült">
-              <button class="icon-btn-sm" id="btnMealFontDown" type="button" title="Yazıyı küçült">🔍-</button>
+              <button class="icon-btn-sm" id="btnMealFontDown" type="button" title="Yazıyı küçült" aria-label="Yazıyı küçült"><svg class="ui-ico" aria-hidden="true"><use href="#ico-zoom-out"></use></svg></button>
               <span class="zoom-badge" id="mealZoomLabel">100%</span>
-              <button class="icon-btn-sm" id="btnMealFontUp" type="button" title="Yazıyı büyüt">🔍+</button>
+              <button class="icon-btn-sm" id="btnMealFontUp" type="button" title="Yazıyı büyüt" aria-label="Yazıyı büyüt"><svg class="ui-ico" aria-hidden="true"><use href="#ico-zoom-in"></use></svg></button>
             </div>
           </div>
           <div class="mushaf-bookmark-strip" id="mealBookmarkStrip"></div>
         </div>
 
         <div class="meal-order-bar" id="mealOrderBar">
-          <button class="chip active" data-meal-order="mushaf" type="button">📖 Mushaf Sıralı</button>
-          <button class="chip" data-meal-order="nuzul" type="button">⏳ İniş Sıralı</button>
+          <button class="chip active" data-meal-order="mushaf" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-book"></use></svg> Mushaf Sırası</button>
+          <button class="chip" data-meal-order="nuzul" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-clock"></use></svg> İniş Sırası</button>
           <select id="mealSourceSelect" class="meal-source-select" aria-label="Meal kaynağı seç">
             <option value="elmalili">Elmalılı Hamdi Yazır</option>
             <option value="vakfi">Diyanet Vakfı (TDV)</option>
@@ -233,8 +272,8 @@
       <section class="view" id="view-inis">
         <div class="section-header">
           <div>
-            <h2>İniş Sırası (1, 2, 3, 4... Vahiy Akışı)</h2>
-            <p>En baştan hangi ayet veya ayet grubunun kaçıncı sırada indiği, hangi sureye hangi ayet numarasıyla eklendiği ve nerede indiği.</p>
+            <h2>İniş Sırası</h2>
+            <p>Ayetlerin nüzûl sırasına göre 123 vahiy adımı, meali ve iniş hikayeleri.</p>
           </div>
           <div class="filter-bar">
             <input type="search" id="nuzulFilterInput" class="search-input"
@@ -272,29 +311,29 @@
       <section class="view" id="view-siyer">
         <div class="section-header">
           <div>
-            <h2>Siyer Atlası — Haritalı &amp; Resimli Hz. Peygamber (s.a.v.) Tarihi (450 – 632)</h2>
-            <p>Klasik siyer kaynakları (İbn Hişâm, İbn Sa'd, Buhârî, Müslim, TDV İslâm Ansiklopedisi) ile haritalı kronolojik siyer.</p>
+            <h2>Siyer Atlası</h2>
+            <p>Hz. Peygamber'in (s.a.v.) 450–632 arası kronolojik hayatı ve haritalı yolculuğu.</p>
           </div>
           <div class="subtab-row" id="siyerSubtabs">
-            <button class="chip active" data-ssub="harita" type="button">📖 Siyer Bölümleri (450–632)</button>
-            <button class="chip" data-ssub="kronoloji" type="button">📅 Yıl Yıl Kronoloji Tablosu</button>
+            <button class="chip active" data-ssub="harita" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-book"></use></svg> Bölümler</button>
+            <button class="chip" data-ssub="kronoloji" type="button"><svg class="ui-ico" aria-hidden="true"><use href="#ico-calendar"></use></svg> Kronoloji</button>
           </div>
         </div>
 
-        <!-- Pop-Up Siyer Haritası (Bölümlerde "Haritada Gör" veya "Haritayı Aç" deyince açılır) -->
+        <!-- Pop-Up Siyer Haritası -->
         <div class="siyer-map-modal hidden" id="siyerMapModal" role="dialog" aria-modal="true" aria-label="Siyer Haritası">
         <div class="siyer-map-card siyer-map-modal-sheet" id="siyerMapCard">
           <div class="siyer-map-head">
             <div>
-              <strong>🗺 İnteraktif Siyer Haritası (Hicaz, Şam &amp; Habeşistan)</strong>
-              <span class="siyer-map-status" id="siyerMapStatus">Haritayı yakınlaştırıp sürükleyebilir, mekanlara veya olaylara tıklayabilirsin.</span>
+              <strong><svg class="ui-ico" aria-hidden="true"><use href="#ico-map"></use></svg> Siyer Haritası · Hicaz, Şam ve Habeşistan</strong>
+              <span class="siyer-map-status" id="siyerMapStatus">Haritayı yakınlaştırıp sürükleyebilir, mekanlara dokunabilirsiniz.</span>
             </div>
             <div class="map-zoom-controls">
-              <button class="icon-btn-sm" id="btnMapZoomOut" type="button" title="Haritayı uzaklaştır">🔍-</button>
+              <button class="icon-btn-sm" id="btnMapZoomOut" type="button" title="Haritayı uzaklaştır" aria-label="Uzaklaştır"><svg class="ui-ico" aria-hidden="true"><use href="#ico-zoom-out"></use></svg></button>
               <span class="zoom-badge" id="mapZoomLabel">100%</span>
-              <button class="icon-btn-sm" id="btnMapZoomIn" type="button" title="Haritayı yakınlaştır">🔍+</button>
+              <button class="icon-btn-sm" id="btnMapZoomIn" type="button" title="Haritayı yakınlaştır" aria-label="Yakınlaştır"><svg class="ui-ico" aria-hidden="true"><use href="#ico-zoom-in"></use></svg></button>
               <button class="icon-btn-sm" id="btnResetSiyerMap" type="button" title="Haritayı sıfırla">⟲</button>
-              <button class="icon-btn-sm map-close-btn" id="btnCloseSiyerMap" type="button" title="Haritayı kapat" aria-label="Haritayı kapat">✕</button>
+              <button class="icon-btn-sm map-close-btn" id="btnCloseSiyerMap" type="button" title="Haritayı kapat" aria-label="Haritayı kapat"><svg class="ui-ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
             </div>
           </div>
           <div class="siyer-svg-wrap" id="siyerSvgWrap">
@@ -417,30 +456,30 @@
       </section>
     </main>
 
-    <!-- Mobil Alt Navigasyon (Ana Sayfa + 5 Ana Bölüm) -->
+    <!-- Mobil Alt Navigasyon (Ana Sayfa + 4 Ana Bölüm + Daha Fazla) -->
     <nav class="bottom-nav" aria-label="Mobil menü">
       <button class="bnav-btn active" data-tab="anasayfa" type="button">
-        <span class="bnav-ico">🏠</span>
+        <span class="bnav-ico"><svg class="ui-ico" aria-hidden="true"><use href="#ico-home"></use></svg></span>
         <span>Ana</span>
       </button>
       <button class="bnav-btn" data-tab="mushaf" type="button">
-        <span class="bnav-ico">📗</span>
+        <span class="bnav-ico"><svg class="ui-ico" aria-hidden="true"><use href="#ico-book"></use></svg></span>
         <span>Mushaf</span>
       </button>
       <button class="bnav-btn" data-tab="meal" type="button">
-        <span class="bnav-ico">📜</span>
+        <span class="bnav-ico"><svg class="ui-ico" aria-hidden="true"><use href="#ico-scroll"></use></svg></span>
         <span>Meal</span>
       </button>
       <button class="bnav-btn" data-tab="inis" type="button">
-        <span class="bnav-ico">⏳</span>
+        <span class="bnav-ico"><svg class="ui-ico" aria-hidden="true"><use href="#ico-clock"></use></svg></span>
         <span>İniş</span>
       </button>
       <button class="bnav-btn" data-tab="siyer" type="button">
-        <span class="bnav-ico">🗺</span>
+        <span class="bnav-ico"><svg class="ui-ico" aria-hidden="true"><use href="#ico-map"></use></svg></span>
         <span>Siyer</span>
       </button>
       <button class="bnav-btn" id="btnBottomMore" type="button" aria-label="Daha Fazla">
-        <span class="bnav-ico">⋯</span>
+        <span class="bnav-ico"><svg class="ui-ico" aria-hidden="true"><use href="#ico-more"></use></svg></span>
         <span>Daha Fazla</span>
       </button>
     </nav>
@@ -495,13 +534,13 @@
         <!-- Alt Video Kontrolleri -->
         <div class="cinema-controls">
           <div class="cinema-ctrl-left">
-            <button class="cinema-btn" id="btnCinemaPrev" type="button" title="Önceki Bölüm">⏮</button>
-            <button class="cinema-btn cinema-btn-main" id="btnCinemaPlayPause" type="button" title="Oynat / Duraklat">⏸</button>
-            <button class="cinema-btn" id="btnCinemaNext" type="button" title="Sonraki Bölüm">⏭</button>
+            <button class="cinema-btn" id="btnCinemaPrev" type="button" title="Önceki Bölüm" aria-label="Önceki"><svg class="ui-ico" aria-hidden="true"><use href="#ico-prev"></use></svg></button>
+            <button class="cinema-btn cinema-btn-main" id="btnCinemaPlayPause" type="button" title="Oynat / Duraklat" aria-label="Oynat veya Duraklat"><svg class="ui-ico" aria-hidden="true"><use href="#ico-pause"></use></svg></button>
+            <button class="cinema-btn" id="btnCinemaNext" type="button" title="Sonraki Bölüm" aria-label="Sonraki"><svg class="ui-ico" aria-hidden="true"><use href="#ico-next"></use></svg></button>
           </div>
           <span class="cinema-scene-counter" id="cinemaSceneCounter">1 / 3</span>
           <div class="cinema-ctrl-right">
-            <button class="cinema-btn" id="btnCinemaMute" type="button" title="Sesi Aç/Kapat">🔊 Ses Açık</button>
+            <button class="cinema-btn" id="btnCinemaMute" type="button" title="Sesi Aç/Kapat"><svg class="ui-ico" aria-hidden="true"><use href="#ico-vol-on"></use></svg> Ses Açık</button>
           </div>
         </div>
       </div>
@@ -510,12 +549,12 @@
 
   <!-- Tam Ekran Okuma Modu İnce Üst & Alt Çubukları (Mushaf ve Meal) -->
   <div class="fs-top-bar hidden" id="fsTopBar">
-    <span class="fs-top-info" id="fsTopInfo">Fâtiha • Sf. 1 • İniş: 5</span>
+    <span class="fs-top-info" id="fsTopInfo">Fâtiha · Sf. 1 · İniş: 5</span>
     <div class="fs-top-actions">
-      <button class="fs-icon-btn" id="fsRibbonHandle" type="button" title="Tutup istediğin satıra sürükle veya dokun" aria-label="Yer işareti koy">🔖</button>
-      <button class="fs-icon-btn" id="btnFsGoRibbon" type="button" title="Kaldığım yere git" aria-label="Kaldığım yere git">📌</button>
-      <button class="fs-icon-btn" id="btnFsAudioToggle" type="button" title="Seslendirmeyi aç veya kapat" aria-label="Seslendir">🔇</button>
-      <button class="fs-exit-btn" id="btnFsExit" type="button" title="Tam ekrandan çık" aria-label="Tam ekrandan çık">✕ Çık</button>
+      <button class="fs-icon-btn" id="fsRibbonHandle" type="button" title="Tutup istediğin satıra sürükle veya dokun" aria-label="Yer işareti koy"><svg class="ui-ico" aria-hidden="true"><use href="#ico-bookmark"></use></svg></button>
+      <button class="fs-icon-btn" id="btnFsGoRibbon" type="button" title="Kaldığım yere git" aria-label="Kaldığım yere git"><svg class="ui-ico" aria-hidden="true"><use href="#ico-pin"></use></svg></button>
+      <button class="fs-icon-btn" id="btnFsAudioToggle" type="button" title="Seslendirmeyi aç veya kapat" aria-label="Seslendir"><svg class="ui-ico" aria-hidden="true"><use href="#ico-vol-off"></use></svg></button>
+      <button class="fs-exit-btn" id="btnFsExit" type="button" title="Tam ekrandan çık" aria-label="Tam ekrandan çık"><svg class="ui-ico" aria-hidden="true"><use href="#ico-close"></use></svg> Çık</button>
     </div>
   </div>
   <div class="fs-bottom-bar hidden" id="fsBottomBar">
@@ -537,50 +576,49 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <span class="pill pill-gold">Kur'an Rehberi • v2.1.2</span>
-          <h3 id="moreModalTitle">Daha Fazla — Rehber, Gizlilik &amp; Lisanslar</h3>
+          <span class="pill pill-gold">Kur'an Rehberi · v2.2.0</span>
+          <h3 id="moreModalTitle">Rehber ve Bilgiler</h3>
         </div>
-        <button class="icon-btn" id="btnCloseMoreModal" type="button" aria-label="Kapat">✕</button>
+        <button class="icon-btn" id="btnCloseMoreModal" type="button" aria-label="Kapat"><svg class="ui-ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
       </div>
       <div class="modal-body more-modal-body">
         <details class="more-section" open>
-          <summary>📖 Kullanım Kılavuzu &amp; İpuçları</summary>
+          <summary><svg class="ui-ico" aria-hidden="true"><use href="#ico-book"></use></svg> Kullanım Kılavuzu</summary>
           <div class="more-content">
-            <p>• <strong>Mushaf Sayfa Çevirme:</strong> Gerçek Kur'an-ı Kerim düzeninde parmağınızı <em>soldan sağa</em> kaydırarak sonraki sayfaya, <em>sağdan sola</em> kaydırarak önceki sayfaya geçebilirsiniz.</p>
-            <p>• <strong>Yer İşareti (🔖):</strong> Üst sabit çubuktaki 🔖 butonuna tek dokunarak ekrandaki ilk ayete ayraç koyabilir veya parmağınızla sürükleyip istediğiniz ayetin başına bırakabilirsiniz. Kaldırmak için ayetin yanındaki 🔖 işaretine basılı tutun.</p>
-            <p>• <strong>Tam Ekran Okuma (⛶):</strong> Mushaf ve Sadece Meal'de üst sabit çubuktaki <code>⛶</code> ikonuyla dikkat dağıtan menüleri gizleyip tam ekranda okuyabilirsiniz.</p>
-            <p>• <strong>Mushaf Sesli Okuma:</strong> Üst çubuktaki <code>🔇 Seslendir</code> düğmesini açtıktan sonra Mushaf'ta bir kelimeye <em>tek dokunarak</em> o kelimeyi, <em>basılı tutarak</em> kaldığınız yerden peş peşe ayetleri dinleyebilirsiniz. Durdurmak için tekrar dokunun.</p>
-            <p>• <strong>14 Tilavet Secdesi:</strong> Diyanet/Hanefî Mushafı'ndaki 14 secde ayeti hem metin içinde <code>🕌 SECDE</code> rozetiyle işaretlidir hem de Mushaf araçlarından tek tıkla ulaşılabilir.</p>
-            <p>• <strong>İniş Sırası &amp; Siyer Atlası:</strong> 123 vahiy adımında kartlara dokunarak Arapça + meali yerinde açıp kapatabilir; 60 bölümlük Siyer Atlası'nda her olayın içindeki <em>Haritada Gör</em> butonuyla Hicaz/Şam/Habeşistan haritasını yakınlaştırarak inceleyebilirsiniz.</p>
+            <p>• <strong>Sayfa Çevirme:</strong> Mushaf'ta parmağınızı soldan sağa sürükleyerek sonraki sayfaya, sağdan sola sürükleyerek önceki sayfaya geçebilirsiniz. Sayfanın yarısından fazlasını çevirdiğinizde yeni sayfaya geçer.</p>
+            <p>• <strong>Yer İşareti:</strong> Üst çubuktaki yer işareti düğmesine dokunarak ekrandaki ilk ayete ayraç koyabilir veya sürükleyip istediğiniz satıra bırakabilirsiniz. Kaldırmak için ayetin yanındaki ayraca basılı tutun.</p>
+            <p>• <strong>Tam Ekran Okuma:</strong> Mushaf ve Meal'de üst sabit çubuktaki tam ekran simgesiyle menüleri gizleyip rahatça okuyabilirsiniz.</p>
+            <p>• <strong>Mushaf Sesli Okuma:</strong> Üst çubuktaki Ses düğmesini açtıktan sonra bir kelimeye tek dokunarak o kelimeyi, basılı tutarak kaldığınız yerden peş peşe ayetleri dinleyebilirsiniz. Durdurmak için tekrar dokunun.</p>
+            <p>• <strong>14 Tilavet Secdesi:</strong> Diyanet Mushafı'ndaki 14 secde ayeti metin içinde <code>SECDE</code> etiketiyle işaretlidir.</p>
+            <p>• <strong>İniş Sırası ve Siyer:</strong> 123 vahiy adımının her birinde Mushaf, Meal ve Hikayesi butonlarını ayrı ayrı açabilir; Siyer bölümlerinde Haritada Gör düğmesiyle Hicaz haritasını inceleyebilirsiniz.</p>
           </div>
         </details>
 
         <details class="more-section">
-          <summary>🔒 Gizlilik Politikası</summary>
+          <summary><svg class="ui-ico" aria-hidden="true"><use href="#ico-shield"></use></svg> Gizlilik</summary>
           <div class="more-content">
-            <p><strong>Kur'an Rehberi</strong> uygulaması kullanıcılarından hiçbir kişisel veri (ad, e-posta, telefon numarası, konum, cihaz kimliği veya kullanım analitiği) toplamaz, saklamaz ve üçüncü taraflarla paylaşmaz.</p>
-            <p>• <strong>Yerel Depolama:</strong> Kaldığınız sayfa, yer işaretleri, tema (gece/gündüz) ve okuma ayarları yalnızca kendi cihazınızda (<code>localStorage</code>) saklanır.</p>
-            <p>• <strong>İnternet Kullanımı:</strong> Uygulama çevrimdışı okuma için tasarlanmıştır. İnternet bağlantısı yalnızca sesli özelliklerin açık olduğu sürümlerde tilavet/meal ses akışı için kullanılır.</p>
-            <p>• <strong>Reklam ve Takip:</strong> Uygulama içinde reklam ağı, izleme çerezi veya üçüncü parti analiz aracı bulunmaz.</p>
+            <p><strong>Kur'an Rehberi</strong> kullanıcılarından hiçbir kişisel veri toplamaz, saklamaz ve üçüncü taraflarla paylaşmaz.</p>
+            <p>• <strong>Yerel Depolama:</strong> Kaldığınız sayfa, yer işaretleri ve tema tercihi yalnızca kendi cihazınızda saklanır.</p>
+            <p>• <strong>Reklam ve Takip Yok:</strong> Uygulama içinde reklam ağı veya izleme aracı bulunmaz.</p>
           </div>
         </details>
 
         <details class="more-section">
-          <summary>⚖️ Kaynaklar &amp; Açık Lisanslar</summary>
+          <summary><svg class="ui-ico" aria-hidden="true"><use href="#ico-scale"></use></svg> Kaynaklar ve Lisanslar</summary>
           <div class="more-content">
-            <p>• <strong>Kur'an-ı Kerim Arapça Metni:</strong> <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project (tanzil.net)</a> — <em>Creative Commons Attribution 3.0 (CC BY 3.0)</em>. 114 sure, 6.236 ayet aslına sadık kalınarak sunulmaktadır.</p>
-            <p>• <strong>Yazı Tipleri (Fontlar):</strong> <em>Scheherazade New</em> (SIL International) ve <em>Amiri Quran</em> türevi yerel Bilgisayar Hattı — <em>SIL Open Font License (OFL) 1.1</em>.</p>
-            <p>• <strong>Türkçe Mealler:</strong> Elmalılı Muhammed Hamdi Yazır Meali (kamu malı), Türkiye Diyanet Vakfı (TDV) Meali ve Prof. Dr. Suat Yıldırım Meali.</p>
-            <p>• <strong>Sesli Tilavet:</strong> Hafız Mahmûd Halîl el-Husarî (<a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a> &amp; <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>).</p>
-            <p>• <strong>Esbâb-ı Nüzûl, Hadis &amp; Siyer Kaynakları:</strong> Sahîh-i Buhârî, Sahîh-i Müslim, Riyâzü's-Sâlihîn, Vâhidî (<em>Esbâbü'n-Nüzûl</em>), Süyûtî (<em>el-İtkân</em>), İbn Hişâm (<em>es-Sîre</em>), İbn Sa'd (<em>et-Tabakât</em>) ve TDV İslâm Ansiklopedisi.</p>
+            <p>• <strong>Arapça Metin:</strong> <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (CC BY 3.0) — 114 sure, 6.236 ayet.</p>
+            <p>• <strong>Yazı Tipleri:</strong> Yerel Bilgisayar Hattı (<em>Scheherazade New</em> ve <em>Amiri Quran</em> türevi), <em>Lora</em> ve <em>Plus Jakarta Sans</em> — SIL Open Font License (OFL) 1.1.</p>
+            <p>• <strong>Türkçe Mealler:</strong> Elmalılı Muhammed Hamdi Yazır, Türkiye Diyanet Vakfı (TDV) ve Prof. Dr. Suat Yıldırım.</p>
+            <p>• <strong>Tilavet:</strong> Hafız Mahmûd Halîl el-Husarî (<a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a> ve <a href="https://quran.com" target="_blank" rel="noopener">Quran.com</a>).</p>
+            <p>• <strong>Nüzûl, Hadis ve Siyer:</strong> Sahîh-i Buhârî, Sahîh-i Müslim, Riyâzü's-Sâlihîn, Vâhidî, Süyûtî, İbn Hişâm, İbn Sa'd ve TDV İslâm Ansiklopedisi.</p>
           </div>
         </details>
 
         <details class="more-section">
-          <summary>ℹ️ Uygulama Hakkında</summary>
+          <summary><svg class="ui-ico" aria-hidden="true"><use href="#ico-info"></use></svg> Hakkında</summary>
           <div class="more-content">
-            <p><strong>Kur'an Rehberi</strong>, Kur'an-ı Kerim'i kolay hatla okumak, Türkçe mealiyle anlamak, 123 vahiy adımıyla iniş sırasını, 140 sahîh iniş hikayesini ve 60 bölümlük Siyer Atlası'nı sade bir arayüzle takip etmek için hazırlanmış ücretsiz ve reklamsız bir eğitim/ibadet rehberidir.</p>
-            <p><strong>Sürüm:</strong> v2.1.2 (Android &amp; Web)</p>
+            <p><strong>Kur'an Rehberi</strong>, Mushaf, Meal, İniş Sırası, Esbâb-ı Nüzûl ve Siyer Atlası'nı sade ve reklamsız bir okuma düzeninde bir araya getirir.</p>
+            <p><strong>Sürüm:</strong> v2.2.0</p>
           </div>
         </details>
       </div>

@@ -28,6 +28,27 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "LoraLocal";
+  src: url("fonts/Lora-Variable.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LoraLocal";
+  src: url("fonts/Lora-Italic-Variable.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PlusJakartaLocal";
+  src: url("fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "AmiriQuranLocal";
   src: url("fonts/AmiriQuran-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -54,8 +75,8 @@
   --shadow: 0 6px 24px rgba(15, 76, 58, 0.07);
   --radius: 16px;
   --radius-sm: 10px;
-  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "PlusJakartaLocal", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-serif: "LoraLocal", Georgia, "Times New Roman", serif;
   --font-arabic: "KuranBilgisayarHatti", "ScheherazadeNewLocal", "AmiriQuranLocal", serif;
   --ar-size: 2.15rem;
   --meal-size: 1.03rem;
@@ -4369,4 +4390,234 @@ body.reading-fullscreen .meal-book-frame {
   pointer-events: none;
   z-index: 3;
   opacity: 0;
+}
+
+/* v2.2.0: Tek Renkli Çizgi İkonlar (SVG) */
+.ui-ico {
+  width: 1.05em;
+  height: 1.05em;
+  display: inline-block;
+  vertical-align: -0.17em;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.bnav-ico .ui-ico {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.icon-btn .ui-ico,
+.icon-btn-sm .ui-ico,
+.fs-icon-btn .ui-ico {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+
+.mam-btn .ui-ico {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+}
+
+.more-section summary .ui-ico {
+  margin-right: 6px;
+  color: var(--emerald);
+}
+
+[data-theme="dark"] .more-section summary .ui-ico {
+  color: var(--gold);
+}
+
+/* v2.2.0: Kitap ve Editöryal Ritimli Ana Sayfa Düzeni */
+#view-anasayfa .home-stack {
+  gap: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+#view-anasayfa .home-hero-card {
+  background: transparent;
+  color: var(--text);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 2px 16px;
+}
+
+#view-anasayfa .home-greeting {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--emerald-dark);
+}
+
+[data-theme="dark"] #view-anasayfa .home-greeting {
+  color: var(--gold);
+}
+
+#view-anasayfa .home-sub-greeting {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+#view-anasayfa .home-emblem {
+  color: var(--gold);
+  opacity: 0.85;
+  font-size: 2rem;
+}
+
+#view-anasayfa .home-dates-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#view-anasayfa .home-date-pill {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+#view-anasayfa .home-date-hijri {
+  color: var(--emerald);
+}
+
+[data-theme="dark"] #view-anasayfa .home-date-hijri {
+  color: var(--gold);
+}
+
+.home-date-sep {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Editöryal Kicker Başlıklar */
+#view-anasayfa .home-card-tag {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-theme="dark"] #view-anasayfa .home-card-tag {
+  color: var(--gold);
+}
+
+/* 1. Günün Ayeti — Ferah Kitap Sayfası Vurgusu */
+#view-anasayfa .home-ayah-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--emerald);
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(15, 76, 58, 0.05);
+  padding: 20px 22px;
+}
+
+[data-theme="dark"] #view-anasayfa .home-ayah-card {
+  border-top-color: var(--gold);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+}
+
+#view-anasayfa .home-ayah-ar {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 4px 16px;
+  margin-bottom: 14px;
+}
+
+#view-anasayfa .home-ayah-meal {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--text);
+}
+
+/* 2. Günün Hadisi — Kutusuz Editöryal Alıntı (Ritim Kırıcı) */
+#view-anasayfa .home-hadith-card {
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--gold);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 4px 4px 18px;
+  margin: 4px 0;
+}
+
+#view-anasayfa .home-hadith-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.68;
+  color: var(--text);
+  margin: 8px 0 10px;
+}
+
+#view-anasayfa .home-hadith-badge {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* 3. Günün Takvim Yaprağı — Sıcak Kâğıt Yaprağı */
+#view-anasayfa .home-takvim-card {
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+#view-anasayfa .takvim-leaf-title {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  letter-spacing: -0.01em;
+}
+
+/* 4. Esmâ ve Kur'an Duası — İnce Çizgili Editöryal Çift */
+#view-anasayfa .home-two-col {
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+#view-anasayfa .home-esma-card,
+#view-anasayfa .home-dua-card {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 16px 18px;
+}
+
+/* Başlık Tipografisi (Tüm Sekmelerde Sıcak Kitap Serif) */
+.section-header h2,
+.meal-book-header h3,
+.story-card-body h3,
+.modal-header h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
 }

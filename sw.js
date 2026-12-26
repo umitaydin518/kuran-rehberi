@@ -1,5 +1,5 @@
-// Kur'an Rehberi — Çevrimdışı PWA Service Worker (v2.1.2)
-const CACHE_NAME = "kuran-rehberi-pwa-v2.1.2";
+// Kur'an Rehberi — Çevrimdışı PWA Service Worker (v2.2.0)
+const CACHE_NAME = "kuran-rehberi-pwa-v2.2.0";
 
 const CORE_ASSETS = [
   "./",
@@ -15,6 +15,9 @@ const CORE_ASSETS = [
   "./fonts/ScheherazadeNew-Regular.ttf",
   "./fonts/ScheherazadeNew-Bold.ttf",
   "./fonts/AmiriQuran-Regular.ttf",
+  "./fonts/Lora-Variable.ttf",
+  "./fonts/Lora-Italic-Variable.ttf",
+  "./fonts/PlusJakartaSans-Variable.ttf",
   "./data/quran-data.js",
   "./data/nuzul-hikayeleri.js",
   "./data/esbab-kaynakli.js",
